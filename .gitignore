@@ -1,3 +1,5 @@
 datasets
 .venv
 experiments
+__pycache__/
+*.py[cod]
