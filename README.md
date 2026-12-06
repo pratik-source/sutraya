@@ -1,2 +1,1635 @@
-# sutraya
-SUTRAYA is a handwriting recognition AI. That has its own models that can not only recognize handwritten notes but also can digitize them and can perform different operations on them.
+# 🧠 SUTRAYA
+
+> **AI Research, Development & Experimentation Log**  
+> Building an intelligent personal knowledge platform — from handwritten documents to searchable, understandable digital knowledge.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-Active%20Development-2563EB?style=for-the-badge" alt="Project status: active development">
+  <img src="https://img.shields.io/badge/Domain-AI%20%26%20Machine%20Learning-7C3AED?style=for-the-badge" alt="Domain: AI and Machine Learning">
+  <img src="https://img.shields.io/badge/Current%20Focus-SHIE-0F766E?style=for-the-badge" alt="Current focus: SHIE">
+  <img src="https://img.shields.io/badge/Documentation-v1.0-475569?style=for-the-badge" alt="Documentation version 1.0">
+</p>
+
+| Project information | Details |
+|---|---|
+| **Domain** | Artificial Intelligence and Machine Learning |
+| **Current development phase** | SHIE — Handwriting Intelligence Engine |
+| **Documentation version** | 1.0 |
+| **Documentation date** | 6 December 2026 |
+| **Project status** | Active development |
+
+---
+
+## 📚 Table of Contents
+
+1. [Project Introduction](#project-introduction)
+2. [Project Vision and Objectives](#project-vision-and-objectives)
+3. [Project Ideation and Topic Selection](#project-ideation-and-topic-selection)
+4. [SUTRAYA Product Scope](#sutraya-product-scope)
+5. [Research and Development Strategy](#research-and-development-strategy)
+6. [Development Environment](#development-environment)
+7. [Project Architecture and Folder Organization](#project-architecture-and-folder-organization)
+8. [SHIE – SUTRAYA Handwriting Intelligence Engine](#shie--sutraya-handwriting-intelligence-engine)
+9. [Dataset Preparation and Documentation](#dataset-preparation-and-documentation)
+10. [SHIE Model Architecture](#shie-model-architecture)
+11. [Training Pipeline Development](#training-pipeline-development)
+12. [CTC Feasibility and Technical Audits](#ctc-feasibility-and-technical-audits)
+13. [Model Training and Checkpoint History](#model-training-and-checkpoint-history)
+14. [Validation Evaluation and Performance Profiling](#validation-evaluation-and-performance-profiling)
+15. [Character-Level Error Analysis](#character-level-error-analysis)
+16. [Forced Alignment Analysis](#forced-alignment-analysis)
+17. [Character Crop Analysis](#character-crop-analysis)
+18. [Image Preprocessing Experiments](#image-preprocessing-experiments)
+19. [Quantitative CLAHE Experiment](#quantitative-clahe-experiment)
+20. [Experimental Findings and Technical Decisions](#experimental-findings-and-technical-decisions)
+21. [Current Project Status](#current-project-status)
+22. [Pending Work and Future Research](#pending-work-and-future-research)
+23. [Experiment Documentation Protocol](#experiment-documentation-protocol)
+24. [Important Research Notes](#important-research-notes)
+25. [Final Development Summary](#final-development-summary)
+
+---
+
+## 1. Project Introduction
+
+---
+
+SUTRAYA is an AI-powered personal knowledge management platform designed to convert physical handwritten and printed information into structured, searchable, editable and intelligent digital knowledge.
+
+The central idea behind SUTRAYA is to make information stored in notebooks, books and scanned documents accessible through artificial intelligence.
+
+Traditional document scanning applications primarily convert physical documents into digital images or PDFs. However, scanned documents often remain difficult to search, edit, understand and interact with.
+
+SUTRAYA aims to overcome these limitations by combining handwriting recognition, document understanding, language models, information retrieval and intelligent question-answering capabilities.
+
+The project is being developed with a research-oriented approach. Instead of relying entirely on existing OCR services, we intend to develop and train our own AI models for important components.
+
+The first major AI subsystem being developed is SHIE.
+
+### 1.1 Core Problem Statement
+
+A significant amount of valuable information exists in handwritten notebooks and physical documents.
+
+However, extracting information from these documents presents several challenges:
+
+Human handwriting varies significantly between individuals.
+
+Some handwriting is difficult even for humans to read.
+
+Traditional OCR systems struggle with connected and irregular handwritten characters.
+
+Scanned documents are often not searchable.
+
+Information distributed across multiple documents is difficult to retrieve.
+
+Existing scanning workflows do not provide complete document understanding.
+
+SUTRAYA aims to develop an intelligent system that can recognize, organize, retrieve and understand information from these documents.
+
+### 1.2 Main Research Direction
+
+The project focuses on developing an integrated AI platform rather than a single OCR application.
+
+The initial research priority is to build a reliable handwriting recognition engine, followed by document understanding and intelligent knowledge retrieval.
+
+## 2. Project Vision and Objectives
+
+---
+
+### 2.1 Vision
+
+To develop an intelligent personal knowledge platform that can understand information from handwritten notebooks, printed documents and digital PDFs.
+
+### 2.2 Primary Objectives
+
+Recognize handwritten English text, including difficult handwriting.
+
+Recognize printed text from scanned documents.
+
+Convert handwritten notebooks into digital documents.
+
+Generate searchable and editable PDFs.
+
+Support interaction with uploaded or scanned documents.
+
+Enable users to ask questions about their documents.
+
+Search across all stored documents.
+
+Preserve useful context from previous problem-solving sessions.
+
+Solve mathematical and other academic questions.
+
+Understand document elements such as tables, equations, flowcharts and diagrams.
+
+Provide text-to-speech functionality for reading documents.
+
+Support editing and correction of extracted document content.
+
+### 2.3 Long-Term Product Direction
+
+The long-term goal is to build SUTRAYA as a mobile-first AI platform.
+
+A user should be able to capture a notebook page using a mobile camera, allow SUTRAYA to recognize the handwriting, convert it into a structured digital document and then interact with that information using AI.
+
+## 3. Project Ideation and Topic Selection
+
+---
+
+### 3.1 Initial Idea Exploration
+
+During the initial project planning stage, multiple AI-based product concepts were considered.
+
+One early concept was MEDINTEL AI, a medical-image-focused multi-hospital SaaS platform.
+
+The concept was later rejected because the project direction was reconsidered.
+
+The focus shifted toward a broader personal knowledge platform that could solve practical problems involving handwritten documents, scanned books and information retrieval.
+
+### 3.2 Final Project Selection
+
+After exploring different naming possibilities, the project name SUTRAYA was selected.
+
+The final direction became an AI-powered document intelligence and personal knowledge platform.
+
+### 3.3 Why This Direction Was Selected
+
+The selected concept offers opportunities to explore multiple important areas of AI and software engineering:
+
+Handwritten Text Recognition (HTR)
+
+Optical Character Recognition (OCR)
+
+Deep Learning
+
+Computer Vision
+
+Natural Language Processing
+
+Language Models
+
+Information Retrieval
+
+Document Understanding
+
+Multimodal AI
+
+The project also provides opportunities for future product development beyond the academic submission.
+
+## 4. SUTRAYA Product Scope
+
+---
+
+The planned platform contains several major capabilities.
+
+| Capability | Description |
+|---|---|
+| Notebook Scanner | Capture notebook pages using a mobile camera |
+| Handwriting Recognition | Convert handwriting into digital text |
+| Printed OCR | Extract printed text |
+| PDF Generation | Create searchable and editable documents |
+| Document Chat | Ask questions about uploaded documents |
+| Global Search | Search information across stored PDFs |
+| Contextual Memory | Preserve relevant previous problem-solving context |
+| Mathematical Solving | Understand and solve mathematical questions |
+| Diagram Understanding | Interpret flowcharts and diagrams |
+| Table Understanding | Extract and understand tabular information |
+| Equation Recognition | Understand mathematical expressions |
+| Text-to-Speech | Read documents aloud |
+| Document Editing | Correct and modify recognized document content |
+
+These are planned product capabilities. They are not all implemented yet.
+
+## 5. Research and Development Strategy
+
+---
+
+SUTRAYA follows a custom research and development approach.
+
+The strategy is to develop important AI components independently, evaluate them using measurable metrics and gradually integrate them into the complete platform.
+
+### 5.1 Development Philosophy
+
+We follow these principles:
+
+Understand the underlying algorithms before implementation.
+
+Build individual components and validate them independently.
+
+Maintain reproducible experiments.
+
+Use appropriate datasets for training and evaluation.
+
+Measure performance using established metrics.
+
+Analyze errors instead of relying only on aggregate accuracy.
+
+Avoid changing working components without experimental justification.
+
+Preserve the results of failed experiments.
+
+Keep the test dataset independent from development decisions.
+
+### 5.2 Current Development Priority
+
+The first major development target is SHIE, the handwriting recognition subsystem.
+
+The objective is to establish a reliable handwriting recognition foundation before expanding into other AI components.
+
+## 6. Development Environment
+
+---
+
+The following environment was used during the SHIE development stage.
+
+### 6.1 Hardware
+
+| Component | Configuration |
+|---|---|
+| GPU | NVIDIA GeForce GTX 1650 |
+| GPU Memory | 4 GB |
+| System RAM | 8 GB |
+| GPU Driver | 592.82 |
+| `CUDA` reported by NVIDIA driver | 13.1 |
+| Development Platform | Windows |
+
+### 6.2 Software
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Python | 3.13.5 |
+| Virtual Environment | `.venv` |
+| Deep Learning Framework | PyTorch |
+| Computer Vision | OpenCV |
+| Dataset | IAM Handwriting Database |
+| Development Interface | VS Code / PowerShell |
+
+The project environment was configured to use GPU acceleration.
+
+The installed PyTorch environment was verified through `CUDA` availability and successful model operations.
+
+The recorded PyTorch installation command used:
+
+`torch==2.14.1 torchvision==0.29.1`
+
+with the PyTorch `CUDA` 12.6 package index.
+
+The installed environment passed `pip check`.
+
+> **Note:** Preserve the actual output of `pip freeze` in the development environment record to maintain an exact dependency snapshot.
+
+### 6.3 Project Root
+
+The working project directory is:
+
+C:\Users\HP\OneDrive\Desktop\Project - S\SUTRAYA
+
+## 7. Project Architecture and Folder Organization
+
+---
+
+The project uses a modular structure.
+
+The SHIE implementation is maintained under:
+
+`src/shie/`
+
+The IAM dataset is stored under:
+
+`datasets/iam/`
+
+The SHIE vocabulary configuration is stored at:
+
+`configs/shie_vocabulary.json`
+
+The model checkpoint directory is:
+
+`checkpoints/shie/`
+
+Experimental outputs are maintained under:
+
+`experiments/shie/`
+
+Important known files and directories include:
+
+| Path | Purpose |
+|---|---|
+| `src/shie/` | SHIE implementation |
+| `src/preprocessing/export_iam.py` | IAM dataset export |
+| `datasets/iam/` | IAM dataset files |
+| `configs/shie_vocabulary.json` | Character vocabulary |
+| `checkpoints/shie/best_model.pth` | Best recorded checkpoint |
+| `checkpoints/shie/last_checkpoint.pth` | Latest training checkpoint |
+| `experiments/shie/` | Experimental outputs |
+
+The complete project directory listing was previously captured in tree.txt.
+
+That listing should be treated as the authoritative folder-structure reference.
+
+## 8. SHIE – SUTRAYA Handwriting Intelligence Engine
+
+---
+
+### 8.1 Introduction
+
+SHIE stands for SUTRAYA Handwriting Intelligence Engine.
+
+It is the handwriting recognition subsystem responsible for converting handwritten image content into machine-readable text.
+
+The initial implementation focuses on handwritten English line recognition using the IAM Handwriting Database.
+
+### 8.2 Why We Need a Custom Handwriting Recognition Engine
+
+Traditional OCR systems are often optimized for printed text.
+
+Handwriting introduces additional challenges:
+
+Different writing styles.
+
+Connected characters.
+
+Irregular character spacing.
+
+Variable word spacing.
+
+Slanted text.
+
+Different character sizes.
+
+Inconsistent stroke thickness.
+
+Ambiguous character shapes.
+
+A custom handwriting recognition model gives us control over the architecture, preprocessing, training strategy and optimization process.
+
+### 8.3 Initial Recognition Scope
+
+The current SHIE implementation focuses on:
+
+English handwritten text.
+
+Line-level image recognition.
+
+Character sequence prediction.
+
+`CTC`-based decoding.
+
+It is not yet a complete page-layout understanding or multilingual handwriting system.
+
+## 9. Dataset Preparation and Documentation
+
+---
+
+### 9.1 Dataset Selection
+
+The IAM Handwriting Database was selected for the initial handwriting recognition research.
+
+IAM provides handwritten English text samples suitable for training and evaluating handwriting recognition models.
+
+### 9.2 Dataset Export
+
+The dataset was exported using:
+
+`src/preprocessing/export_iam.py`
+
+The export process prepared the IAM data for the SHIE training pipeline.
+
+### 9.3 Dataset Distribution
+
+The exported dataset contains:
+
+| Dataset Split | Number of Samples |
+|---|---|
+| Training | 6,482 |
+| Validation | 976 |
+| Testing | 2,915 |
+| Total | 10,373 |
+
+The exported dataset audit reported:
+
+Empty text samples: 0
+
+Non-ASCII text samples: 0
+
+### 9.4 Vocabulary Construction
+
+The character vocabulary was built using the training dataset.
+
+This is important because vocabulary construction must not use validation or test labels to influence the training configuration.
+
+Recorded vocabulary statistics:
+
+| Property | Value |
+|---|---|
+| Training vocabulary characters | 79 |
+| `CTC` blank class | 1 |
+| Total output classes | 80 |
+| Blank index | 0 |
+
+The vocabulary configuration is maintained in:
+
+`configs/shie_vocabulary.json`
+
+### 9.5 Dataset Split Policy
+
+The three dataset splits have separate responsibilities:
+
+Training set: Used to optimize model parameters.
+
+Validation set: Used to monitor performance, analyze errors and guide development decisions.
+
+Test set: Reserved for independent final evaluation.
+
+The test set must not be used to select preprocessing parameters, tune model architecture or make repeated development decisions.
+
+## 10. SHIE Model Architecture
+
+---
+
+### 10.1 Architecture Overview
+
+The current SHIE model follows a `CNN` + `BiLSTM` + `CTC` architecture.
+
+The architecture combines visual feature extraction with sequence modeling.
+
+The overall pipeline is:
+
+Handwritten Image → `CNN` Feature Extraction → Sequence Conversion → `BiLSTM` → Linear Classifier → `CTC` Decoding → Recognized Text
+
+### 10.2 Convolutional Neural Network (CNN)
+
+The `CNN` extracts visual features from the handwritten input image.
+
+It learns patterns such as:
+
+Edges
+
+Curves
+
+Stroke direction
+
+Character components
+
+Local visual structures
+
+The recorded `CNN` channel configuration is:
+
+`32 → 64 → 128 → 256`
+
+The input image uses a single grayscale channel.
+
+### 10.3 Image Height
+
+The original handwritten image is resized to a fixed height of 32 pixels.
+
+The original aspect ratio is preserved.
+
+This allows the model to process images with different widths while maintaining a consistent input height.
+
+### 10.4 Bidirectional LSTM
+
+After `CNN` feature extraction, the visual features are converted into a horizontal sequence.
+
+A Bidirectional Long Short-Term Memory network processes the sequence.
+
+Recorded configuration:
+
+| Parameter | Value |
+|---|---|
+| Hidden Size | 256 |
+| Number of Layers | 2 |
+| Direction | Bidirectional |
+
+The forward LSTM processes the sequence from left to right.
+
+The backward LSTM processes it from right to left.
+
+Combining both directions provides contextual information from both sides of a character or word.
+
+### 10.5 Linear Classification Layer
+
+The `BiLSTM` outputs are passed through a linear layer.
+
+The output dimension is 80 classes, corresponding to the vocabulary plus the `CTC` blank class.
+
+### 10.6 Connectionist Temporal Classification (CTC)
+
+`CTC` is used because the training data contains image-level text labels rather than exact character-level positions.
+
+It allows the model to learn alignment between image sequences and text sequences without requiring manually annotated character boundaries.
+
+`CTC` introduces a blank token and collapses repeated predictions during decoding.
+
+For example, a raw sequence such as:
+
+blank, h, h, blank, e, e, l, l, blank, o
+
+is decoded into:
+
+helo
+
+The exact output depends on the predicted sequence. The example illustrates repeated-token collapsing and blank removal.
+
+### 10.7 Why CTC Was Selected
+
+`CTC` is suitable for line-level handwriting recognition because character boundaries are difficult to annotate manually.
+
+It enables the model to learn sequence alignment directly from image and transcription pairs.
+
+## 11. Training Pipeline Development
+
+---
+
+Several supporting components were developed to create a complete training pipeline.
+
+### 11.1 Dataset Loader
+
+The IAM dataset loader is responsible for:
+
+Loading images.
+
+Reading transcriptions.
+
+Resizing images.
+
+Normalizing pixel values.
+
+Preparing target sequences.
+
+Calculating sequence lengths.
+
+The recorded image preprocessing uses:
+
+Grayscale input.
+
+Target image height: 32 pixels.
+
+Aspect-ratio preservation.
+
+OpenCV `INTER_AREA` resizing.
+
+Normalized pixel values between 0 and 1.
+
+The image convention is:
+
+White pixels: 1
+
+Dark pixels: 0
+
+### 11.2 Horizontal Stride
+
+The `CNN` uses a horizontal stride configuration that reduces the image width by approximately a factor of two.
+
+The recorded output sequence length is:
+
+`resized_width // 2`
+
+The horizontal stride was investigated through a feasibility audit before any architectural changes were considered.
+
+### 11.3 Collate Function
+
+The collate_iam_batch function prepares samples into batches.
+
+Images can have different widths, so they need to be padded to a common width within a batch.
+
+The function also prepares target sequences and associated length information required by `CTC`.
+
+The batch width is padded to a multiple compatible with the horizontal stride.
+
+### 11.4 WidthBucketBatchSampler
+
+A width-based batch sampler groups images with similar widths.
+
+This reduces unnecessary padding.
+
+Benefits include:
+
+More efficient memory usage.
+
+Less wasted computation.
+
+Better batch utilization.
+
+More predictable training behavior.
+
+The training loader uses shuffled width buckets, while the validation loader uses deterministic ordering.
+
+### 11.5 CTC Loss Wrapper
+
+A custom `CTC` loss wrapper was developed to validate the tensors and sequence lengths before calculating the loss.
+
+Important responsibilities include:
+
+Validating model output dimensions.
+
+Checking target token IDs.
+
+Checking input and target sequence lengths.
+
+Verifying `CTC` feasibility.
+
+Converting logits into log probabilities.
+
+Reordering tensors into the expected `CTC` format.
+
+Calling PyTorch's CTCLoss.
+
+This validation layer helps detect invalid training samples and tensor-shape errors.
+
+### 11.6 CTC Decoder
+
+The decoder converts model output sequences into text.
+
+The current implementation uses greedy decoding.
+
+It selects the most likely class at each time step, collapses repeated labels and removes blank tokens.
+
+Greedy decoding is computationally efficient and is useful for establishing the initial recognition pipeline.
+
+## 12. CTC Feasibility and Technical Audits
+
+---
+
+Before proceeding with model optimization, the sequence dimensions were audited.
+
+This was important because `CTC` requires sufficient input time steps to align with the target sequence.
+
+### 12.1 Tensor Shape Verification
+
+A model test was performed using an input tensor:
+
+[2, 1, 32, 256]
+
+Recorded transformations:
+
+Stage
+
+Tensor Shape
+
+Input
+
+[2, 1, 32, 256]
+
+`CNN` Output
+
+[2, 256, 2, 128]
+
+Sequence Output
+
+[2, 128, 80]
+
+This confirmed that the model produced the expected 80-class sequence output.
+
+The `CTC` loss was also tested through forward and backward operations.
+
+Recorded GPU memory consumption during this small test was approximately 56.67 MB.
+
+### 12.2 Stride-2 Feasibility Audit
+
+An audit was performed to determine whether the horizontal stride caused any samples to become infeasible for `CTC` training.
+
+**Result:**
+
+Problematic samples: 0
+
+Feasibility: 100%
+
+### 12.3 Training and Validation Sequence Audit
+
+The audit covered 7,458 training and validation samples.
+
+| Statistic | Training | Validation |
+|---|---|---|
+| Samples | 6,482 | 976 |
+| Average input length | 233.97 | 244.41 |
+| Average target length | 43.39 | 43.11 |
+| Average slack | 189.80 | 200.49 |
+| Minimum slack | 16 | 15 |
+| `CTC` infeasible samples | 0 | 0 |
+
+The minimum recorded slack was positive.
+
+Therefore, the current horizontal stride was not identified as a `CTC` feasibility bottleneck.
+
+**Technical decision:** Do not change the horizontal stride without new experimental evidence.
+
+## 13. Model Training and Checkpoint History
+
+---
+
+### 13.1 Training Environment
+
+The initial SHIE model training was performed locally using the NVIDIA GTX 1650 GPU.
+
+The training process successfully detected `CUDA`.
+
+The recorded training output included:
+
+Device: `CUDA`
+
+GPU: NVIDIA GeForce GTX 1650
+
+Training batches: 811
+
+Validation batches: 122
+
+The training configuration used a fixed random seed of 42.
+
+### 13.2 Checkpoint Management
+
+The model training pipeline maintains checkpoints.
+
+Important files:
+
+| Checkpoint | Purpose |
+|---|---|
+| best_model.pth | Best recorded validation checkpoint |
+| last_checkpoint.pth | Latest training state |
+
+### 13.3 Best Checkpoint
+
+The best checkpoint was recorded at:
+
+Epoch 13
+
+File:
+
+`checkpoints/shie/best_model.pth`
+
+This checkpoint became the reference model for subsequent validation analysis and preprocessing experiments.
+
+### 13.4 Training Documentation Limitation
+
+The exact complete historical training configuration, per-epoch loss values, optimizer settings and learning-rate schedule are not reproduced in this document because the full original training logs are not included in the current record.
+
+These details should be recovered from the training configuration, checkpoint metadata and saved terminal logs.
+
+They must not be reconstructed from assumptions.
+
+## 14. Validation Evaluation and Performance Profiling
+
+---
+
+After training, the best checkpoint was evaluated using the IAM validation dataset.
+
+The main evaluation metrics were Character Error Rate and Word Error Rate.
+
+### 14.1 Character Error Rate (CER)
+
+`CER` measures the number of character-level edit operations required to convert a predicted transcription into the reference transcription.
+
+The formula is:
+
+`CER` = (Substitutions + Deletions + Insertions) / Reference Characters
+
+Lower `CER` indicates better character recognition.
+
+### 14.2 Word Error Rate (WER)
+
+`WER` measures word-level transcription errors.
+
+`WER` = (Word Substitutions + Word Deletions + Word Insertions) / Reference Words
+
+Lower `WER` indicates better word recognition.
+
+### 14.3 Initial Validation Profile
+
+The recorded initial validation profile was:
+
+| Metric | Result |
+|---|---|
+| Validation Samples | 976 |
+| `CER` | 7.7934% |
+| `WER` | 26.9213% |
+| Reference Characters | 42,074 |
+| Reference Words | 8,900 |
+| Exact Transcriptions | 144 |
+
+The recorded character error distribution was:
+
+| Error Type | Count |
+|---|---|
+| Substitutions | 2,187 |
+| Deletions | 710 |
+| Insertions | 382 |
+| Total Errors | 3,279 |
+
+The recorded word-level edit errors totalled 2,396.
+
+### 14.4 Per-Sample Performance Distribution
+
+The validation analysis also showed:
+
+| Statistic | Result |
+|---|---|
+| Median `CER` | 6.667% |
+| 75th Percentile `CER` | 11.11% |
+| 90th Percentile `CER` | 16.95% |
+| 95th Percentile `CER` | 20.61% |
+| 99th Percentile `CER` | 33.33% |
+| Maximum `CER` | 64.29% |
+
+The results indicate that the model performs considerably better on some handwriting samples than others.
+
+### 14.5 Width-Based Analysis
+
+The validation samples were divided into width categories.
+
+| Category | Samples | CER | WER |
+|---|---|---|---|
+| Short | 596 | 8.9663% | 29.6317% |
+| Medium | 379 | 6.1121% | 22.9485% |
+| Long | 1 | Not statistically meaningful | Not statistically meaningful |
+
+The short category showed worse recognition performance than the medium category.
+
+However, the long category contains only one sample, so no meaningful general conclusion can be drawn from it.
+
+### 14.6 Important Evaluation Observation
+
+The initial profile and a later preprocessing experiment reported slightly different baseline metrics.
+
+Initial profile:
+
+`CER`: 7.7934%
+
+`WER`: 26.9213%
+
+`CLAHE` experiment baseline:
+
+`CER`: 7.9408%
+
+`WER`: 27.7416%
+
+This discrepancy is currently under investigation.
+
+The two measurements should not be treated as perfectly interchangeable until their evaluation pipelines have been compared.
+
+## 15. Character-Level Error Analysis
+
+---
+
+Aggregate `CER` alone does not explain why the model makes mistakes.
+
+Therefore, character-level error analysis was performed.
+
+The objective was to identify character pairs that the model frequently confuses.
+
+### 15.1 Major Character Confusions
+
+The analysis identified the following major substitution patterns:
+
+| Actual Character | Predicted Character | Recorded Occurrences |
+|---|---|---|
+| a | o | 92 |
+| u | n | 59 |
+| o | a | 51 |
+| r | s | 45 |
+| m | n | 34 |
+
+Some counts may vary slightly between alignment runs because edit-distance alignment can have different valid tie-breaking paths.
+
+The total edit distance remains stable even when individual operation assignments vary.
+
+### 15.2 Interpretation
+
+These confusions suggest that the model struggles with certain visually similar handwritten character structures.
+
+Examples:
+
+a and o may share similar rounded shapes.
+
+u and n may differ mainly in their stroke structure.
+
+r and s can be difficult to distinguish in some handwriting styles.
+
+m and n may have similar connected humps.
+
+These are hypotheses for further visual investigation, not definitive explanations for every error.
+
+### 15.3 Case Sensitivity
+
+A case-insensitive analysis reduced the error count by only approximately 80.
+
+This suggests that letter case is not the dominant source of recognition errors.
+
+### 15.4 Space Errors
+
+The analysis also identified:
+
+185 deleted spaces.
+
+95 inserted spaces.
+
+48 substitutions involving spaces.
+
+This indicates that word-boundary recognition is another area worth investigating.
+
+## 16. Forced Alignment Analysis
+
+---
+
+### 16.1 Objective
+
+The next step was to investigate where the model's predictions were going wrong within individual handwritten lines.
+
+For this purpose, a forced alignment module was implemented.
+
+Files:
+
+`src/shie/forced_alignment.py`
+
+`src/shie/analyze_visual_errors.py`
+
+### 16.2 How Forced Alignment Works
+
+`CTC` training does not require manually annotated character positions.
+
+However, visual error analysis benefits from approximate character-level positions.
+
+Forced alignment uses the reference transcription and the model's output probabilities to estimate the most likely alignment between the target characters and the output time steps.
+
+The target sequence is expanded using blank symbols:
+
+blank, char, blank, char, blank, ...
+
+A Viterbi-style dynamic programming procedure finds a high-scoring path through this expanded sequence.
+
+This produces approximate character spans in the input sequence.
+
+### 16.3 Important Limitation
+
+Forced alignment does not provide ground-truth character bounding boxes.
+
+The estimated positions are model-based approximations.
+
+The resulting spans should not be treated as manually verified character boundaries or calibrated confidence values.
+
+### 16.4 Recorded Results
+
+The successful analysis reported:
+
+| Metric | Result |
+|---|---|
+| Validation Samples | 976 |
+| Successful Alignments | 976 |
+| Alignment Failures | 0 |
+| Substitution Pairs | 610 |
+| Annotated Lines | 832 |
+
+The alignment analysis also reported:
+
+2,185 substitutions.
+
+711 deletions.
+
+377 insertions.
+
+3,273 total edit errors.
+
+Small differences from earlier edit-operation counts are attributable to alignment tie-breaking.
+
+## 17. Character Crop Analysis
+
+---
+
+### 17.1 Objective
+
+After forced alignment, approximate character regions could be extracted from the original handwritten images.
+
+The purpose was to visually inspect the model's difficult character confusions.
+
+### 17.2 Initial Issue
+
+The first character crop analysis mistakenly used images containing red alignment overlays.
+
+Those overlays were not suitable for studying the original character appearance.
+
+The implementation was corrected.
+
+### 17.3 Corrected Implementation
+
+The corrected implementation uses:
+
+character_crop_analyzer.py
+
+It obtains the original images through IAMDataset and extracts approximate regions using the `CTC` alignment spans.
+
+This ensures that the crops come from the original grayscale images rather than annotated visualizations.
+
+### 17.4 Generated Character Crop Groups
+
+The analysis generated 20 examples for each of the following confusion pairs:
+
+| Confusion Pair | Crops |
+|---|---|
+| a → o | 20 |
+| u → n | 20 |
+| o → a | 20 |
+| r → s | 20 |
+| m → n | 20 |
+
+Total
+
+100
+
+No crops were skipped in the successful generation run.
+
+### 17.5 Selection Strategy
+
+The crops were selected from difficult examples using low mean target log probability.
+
+Therefore, these 100 crops represent a difficult subset rather than a random sample of all character predictions.
+
+### 17.6 Visual Observations
+
+The contact sheets were inspected.
+
+Some observations suggested:
+
+Certain characters have very similar visual structures.
+
+Thin or faint strokes can make recognition difficult.
+
+The r → s confusion sometimes requires additional surrounding context.
+
+Local character crops may not contain sufficient information to understand the entire handwriting structure.
+
+These observations should guide future experiments, but further quantitative testing is required.
+
+## 18. Image Preprocessing Experiments
+
+---
+
+### 18.1 Why Preprocessing Was Investigated
+
+The quality of image preprocessing can significantly influence handwriting recognition.
+
+The `CNN` learns visual patterns from the images it receives.
+
+If important strokes are lost or background noise is amplified, recognition performance may deteriorate.
+
+Therefore, several preprocessing methods were compared visually.
+
+### 18.2 Implemented Comparison
+
+The experiment was executed using:
+
+python -m src.shie.preprocessing_comparison
+
+Output directory:
+
+`experiments/shie/preprocessing_comparison/`
+
+The experiment compared four image variants.
+
+Variant A: `INTER_AREA`
+
+This is the original SHIE preprocessing method.
+
+The image is resized to the target height while preserving its aspect ratio.
+
+OpenCV's `INTER_AREA` interpolation is commonly used for image resizing and is suitable for image reduction.
+
+Variant B: `INTER_CUBIC`
+
+Cubic interpolation was tested as an alternative resizing method.
+
+The purpose was to investigate whether it preserved handwritten stroke details differently.
+
+Variant C: `CLAHE`
+
+`CLAHE` stands for Contrast Limited Adaptive Histogram Equalization.
+
+It improves local contrast by dividing the image into smaller regions and applying contrast enhancement.
+
+Contrast limiting reduces excessive amplification.
+
+Variant D: Adaptive Thresholding
+
+Adaptive thresholding converts the grayscale image into a binary image using locally calculated thresholds.
+
+The objective was to investigate whether separating foreground strokes from the background would help recognition.
+
+### 18.3 CLAHE Parameters
+
+The visual comparison used:
+
+Clip limit: 2.0
+
+Tile grid size: 8 × 8
+
+`CLAHE` was applied to the resized grayscale image.
+
+### 18.4 Visual Comparison Results
+
+The experiment generated 20 comparisons for each of the five major confusion pairs.
+
+| Confusion Pair | Comparisons | Skipped |
+|---|---|---|
+| a → o | 20 | 0 |
+| u → n | 20 | 0 |
+| o → a | 20 | 0 |
+| r → s | 20 | 0 |
+| m → n | 20 | 0 |
+| Total | 100 | 0 |
+
+The output included:
+
+comparison_index.csv
+
+summary.json
+
+Per-pair comparison images
+
+Contact sheets
+
+### 18.5 Visual Observations
+
+`INTER_AREA`: Maintained the existing visual appearance and served as the reference preprocessing method.
+
+`INTER_CUBIC`: Looked broadly similar to `INTER_AREA`, without an obvious visual advantage.
+
+`CLAHE`: Made some faint strokes more visible but could also amplify background noise.
+
+Adaptive Thresholding: Produced harsher binary images and could remove subtle grayscale information.
+
+These were qualitative visual observations only.
+
+They did not establish that any alternative method improved recognition accuracy.
+
+## 19. Quantitative CLAHE Experiment
+
+---
+
+### 19.1 Experiment Identification
+
+Experiment ID: SHIE-EXP-001
+
+Experiment Name: `INTER_AREA` vs `CLAHE` – Quantitative Validation
+
+Execution Date: 6 December 2026
+
+Experiment Type: Inference-time preprocessing comparison
+
+Status: Completed
+
+### 19.2 Research Question
+
+Does applying `CLAHE` preprocessing to IAM validation images improve the recognition performance of the existing SHIE model?
+
+### 19.3 Hypothesis
+
+`CLAHE` may improve recognition by enhancing faint handwritten strokes and increasing local contrast.
+
+However, it may also amplify noise or change the visual patterns learned by the existing model.
+
+The experiment was designed to measure the actual effect rather than assuming that higher contrast would improve recognition.
+
+### 19.4 Experimental Design
+
+Two inference conditions were compared.
+
+Condition A: Baseline `INTER_AREA`
+
+The original IAM preprocessing pipeline was used.
+
+Condition B: `CLAHE`
+
+The same resized grayscale image was enhanced using `CLAHE` before normalization.
+
+Both conditions used:
+
+The same trained checkpoint.
+
+The same validation dataset.
+
+The same model architecture.
+
+The same decoder.
+
+The same evaluation procedure within the experiment.
+
+No model training was performed.
+
+The test split was not accessed.
+
+### 19.5 Experimental Configuration
+
+| Parameter | Value |
+|---|---|
+| Dataset | IAM Validation |
+| Validation Samples | 976 |
+| Checkpoint | best_model.pth |
+| Checkpoint Epoch | 13 |
+| Device | `CUDA` |
+| GPU | NVIDIA GTX 1650 |
+| Target Image Height | 32 |
+| `CLAHE` Clip Limit | 2.0 |
+| `CLAHE` Tile Grid | 8 × 8 |
+| Training Performed | No |
+| Test Split Accessed | No |
+
+### 19.6 CLAHE Operation Order
+
+The operation order was:
+
+Load the original IAM image through IAMDataset.
+
+Apply the existing `INTER_AREA` resize.
+
+Convert normalized image data back to uint8 grayscale.
+
+Apply `CLAHE`.
+
+Convert the result back to normalized floating-point values.
+
+Pass the resulting image through the existing SHIE model.
+
+This is an inference-time preprocessing experiment.
+
+It does not represent a model trained with `CLAHE`.
+
+### 19.7 Experimental Results
+
+**Character Error Rate**
+
+| Preprocessing | CER |
+|---|---|
+| `INTER_AREA` | 7.940771% |
+| `CLAHE` | 9.088748% |
+
+**Word Error Rate**
+
+| Preprocessing | WER |
+|---|---|
+| `INTER_AREA` | 27.741573% |
+| `CLAHE` | 30.325843% |
+
+**Error Counts**
+
+| Error Type | INTER_AREA | CLAHE |
+|---|---|---|
+| Character Substitutions | 2,188 | 2,560 |
+| Character Deletions | 776 | 831 |
+| Character Insertions | 377 | 433 |
+| Total Character Errors | 3,341 | 3,824 |
+| Word Substitutions | 2,072 | 2,270 |
+| Word Deletions | 304 | 335 |
+| Word Insertions | 93 | 94 |
+| Total Word Errors | 2,469 | 2,699 |
+
+**Absolute Metric Changes**
+
+| Metric | Change |
+|---|---|
+| `CER` | +1.1480 percentage points |
+| `WER` | +2.5843 percentage points |
+
+Positive changes indicate worse performance.
+
+**Relative Error Change**
+
+The experiment reported:
+
+| Metric | Relative Change |
+|---|---|
+| `CER` | 14.4567% increase |
+| `WER` | 9.3155% increase |
+
+**Prediction Changes**
+
+The model produced different predictions for:
+
+661 out of 976 samples.
+
+This represents approximately 67.7% of the validation samples.
+
+The fact that predictions changed does not itself indicate improvement. In this experiment, the aggregate metrics became worse.
+
+### 19.8 Interpretation
+
+`CLAHE` increased local image contrast, but this did not translate into improved recognition performance.
+
+The existing model was trained using `INTER_AREA` preprocessing.
+
+Applying `CLAHE` at inference time changes the input image distribution relative to the images used during training.
+
+Possible explanations include:
+
+`CLAHE` amplified background noise.
+
+Some naturally thin strokes became visually altered.
+
+The relative contrast between character components changed.
+
+The model encountered input patterns that differed from its training distribution.
+
+Some visually similar characters may have become harder for the model to distinguish.
+
+These are possible explanations, not individually proven causes.
+
+### 19.9 Conclusion
+
+The evaluated `CLAHE` configuration did not improve the inference performance of the existing SHIE checkpoint.
+
+`CER` increased from 7.9408% to 9.0887%.
+
+`WER` increased from 27.7416% to 30.3258%.
+
+Therefore, the existing `INTER_AREA` preprocessing will remain the baseline for the current model.
+
+This experiment does not establish that `CLAHE` can never be useful. A separately trained model using `CLAHE` would be a different experiment.
+
+### 19.10 Experiment Output Files
+
+The experiment generated:
+
+`experiments/shie/clahe_validation/predictions_comparison.csv`
+
+`experiments/shie/clahe_validation/summary.json`
+
+The JSON summary records the configuration, checkpoint, metrics, error counts and experiment safeguards.
+
+## 20. Experimental Findings and Technical Decisions
+
+---
+
+This section records the major findings from the development process.
+
+| No. | Finding | Technical Decision |
+|---|---|---|
+| 1 | The IAM dataset was successfully exported | Use the exported dataset for SHIE |
+| 2 | Vocabulary contains 79 characters plus blank | Maintain 80 output classes |
+| 3 | `CTC` feasibility audit found no infeasible samples | Retain current horizontal stride |
+| 4 | `CNN`-`BiLSTM`-`CTC` forward and backward operations worked | Continue with the current architecture |
+| 5 | Best recorded checkpoint was epoch 13 | Use it for current analysis |
+| 6 | Several character pairs are frequently confused | Prioritize character-level error analysis |
+| 7 | Forced alignment succeeded on all validation samples | Use approximate spans for visual analysis |
+| 8 | Visual `CLAHE` comparison did not prove accuracy improvement | Conduct quantitative evaluation |
+| 9 | Quantitative `CLAHE` inference increased `CER` and `WER` | Retain `INTER_AREA` baseline |
+
+### 20.1 Important Principle
+
+A preprocessing method should not be accepted simply because the resulting image looks clearer to a human.
+
+The final decision must be based on measurable recognition performance.
+
+## 21. 📍 Current Project Status
+
+SHIE is the active development focus within SUTRAYA. The core line-recognition pipeline and the first round of validation analysis are implemented; broader SUTRAYA product capabilities remain planned work.
+
+### 21.1 Completed Activities
+
+- Project concept and scope selection.
+- Python and GPU environment setup.
+- IAM dataset export and vocabulary construction.
+- CNN–BiLSTM–CTC model development and training.
+- Tensor-shape and CTC feasibility audits.
+- Validation profiling and character-confusion analysis.
+- Forced alignment and original-image character crop analysis.
+- Visual preprocessing comparison and quantitative CLAHE evaluation.
+
+### 21.2 Current Development State
+
+- **Current model:** CNN + BiLSTM + CTC.
+- **Dataset:** IAM handwritten English lines.
+- **Best recorded checkpoint:** epoch 13 (`checkpoints/shie/best_model.pth`).
+- **Current preprocessing baseline:** INTER_AREA.
+- **Immediate priority:** reconcile validation metrics and inspect sample-level prediction differences.
+
+### 21.3 Current Performance Reference
+
+Two validation measurements are currently recorded.
+
+| Evaluation Run | CER | WER |
+|---|---|---|
+| Initial validation profile | 7.7934% | 26.9213% |
+| `CLAHE` experiment baseline | 7.9408% | 27.7416% |
+
+The second row is the controlled baseline for the `CLAHE` comparison.
+
+The difference between these runs is pending investigation.
+
+Neither value should be described as final test-set performance.
+
+## 22. Pending Work and Future Research
+
+---
+
+The next phase should focus on understanding recognition errors and improving the model systematically.
+
+### 22.1 Immediate Priority: Baseline Reconciliation
+
+Compare the evaluation implementations used in:
+
+profile_validation.py
+
+evaluate_clahe.py
+
+Investigate:
+
+Data-loader configuration.
+
+Image preprocessing.
+
+Sample ordering.
+
+Decoder behavior.
+
+Input-length handling.
+
+`CER` and `WER` calculation.
+
+Reference text normalization.
+
+The objective is to establish a reproducible validation baseline.
+
+### 22.2 Sample-Level CLAHE Analysis
+
+Use predictions_comparison.csv to identify:
+
+Samples improved by `CLAHE`.
+
+Samples degraded by `CLAHE`.
+
+Samples with unchanged predictions.
+
+Character pairs affected by the transformation.
+
+Whether certain handwriting conditions respond differently.
+
+### 22.3 Character Confusion Investigation
+
+Prioritize:
+
+a → o
+
+u → n
+
+o → a
+
+r → s
+
+m → n
+
+The objective is to understand whether the errors are caused by visual ambiguity, insufficient context, image quality or model limitations.
+
+### 22.4 Training-Time Augmentation
+
+Future experiments may investigate:
+
+Controlled contrast variation.
+
+Brightness variation.
+
+Mild geometric transformations.
+
+Stroke thickness variation.
+
+Image degradation simulation.
+
+These should be introduced one at a time and evaluated using the validation split.
+
+### 22.5 Model Improvements
+
+Possible future research directions include:
+
+`CNN` architecture improvements.
+
+Sequence modeling improvements.
+
+Alternative decoding methods.
+
+Language-model-assisted decoding.
+
+Better handling of long sequences.
+
+Improved training strategies.
+
+Any architectural modification must be supported by an experimental hypothesis and controlled evaluation.
+
+### 22.6 Independent Test Evaluation
+
+Once model development and validation-based decisions are complete, the test split should be evaluated independently.
+
+The test set should remain untouched until the evaluation protocol is finalized.
+
+## 23. 🧾 Experiment Documentation Protocol
+
+Every experiment must have a unique ID and a reproducible record. The record should distinguish measured results from interpretation and hypotheses.
+
+### 23.1 Required Experiment Record
+
+Each experiment should document:
+
+1. Experiment ID and title.
+2. Date and research question.
+3. Hypothesis and objective.
+4. Dataset and split used.
+5. Model, checkpoint and hardware.
+6. Configuration and parameters.
+7. Variables changed and variables held constant.
+8. Implementation details and command used.
+9. Results, observations and interpretation.
+10. Limitations, conclusion and next research direction.
+11. Paths to source code, logs, CSV/JSON outputs and visualizations.
+
+### 23.2 Reproducibility Checklist
+
+- [ ] Preserve the experiment source code.
+- [ ] Preserve configuration and checkpoint identifiers.
+- [ ] Record random seeds and dataset version where applicable.
+- [ ] Save terminal logs and machine-readable results.
+- [ ] Record negative results as carefully as positive results.
+- [ ] Do not use the test split to tune development decisions.
+
+## 24. Important Research Notes
+
+---
+
+### 24.1 Validation and Test Data Separation
+
+Validation results are used during development.
+
+Test results are reserved for independent evaluation.
+
+Repeatedly tuning the model using test results would weaken the reliability of the final evaluation.
+
+### 24.2 Visual Quality Is Not Recognition Accuracy
+
+An image that looks clearer does not necessarily contain more useful information for a neural network.
+
+All preprocessing decisions must be quantitatively evaluated.
+
+### 24.3 Training and Inference Preprocessing Must Be Consistent
+
+A model learns from the input distribution presented during training.
+
+Changing preprocessing only during inference can introduce a distribution mismatch.
+
+The `CLAHE` experiment demonstrated this risk for the evaluated configuration.
+
+### 24.4 Aggregate Metrics Are Not Sufficient
+
+`CER` and `WER` provide overall performance measurements.
+
+However, they do not explain every recognition failure.
+
+Character-level confusion analysis, sample-level analysis and visual inspection are necessary to understand model behavior.
+
+### 24.5 Research Claims Must Match the Evidence
+
+We must distinguish between:
+
+Implemented features.
+
+Experimentally verified capabilities.
+
+Preliminary observations.
+
+Hypotheses.
+
+Future development plans.
+
+This distinction is important for technical credibility and academic reporting.
+
+## 25. Final Development Summary
+
+---
+
+SUTRAYA began as an exploration of an AI-based document and knowledge management platform.
+
+The project direction was refined into a broader personal knowledge system with handwriting recognition as one of its central capabilities.
+
+The first major technical subsystem, SHIE, has progressed from environment setup and dataset preparation to model architecture development, training, validation, error analysis and preprocessing experimentation.
+
+The current SHIE implementation uses a `CNN`-`BiLSTM`-`CTC` architecture trained on the IAM handwritten English dataset.
+
+The dataset preparation, vocabulary construction, `CTC` feasibility checks, model training and several validation analysis stages have been completed.
+
+The best recorded checkpoint is from epoch 13.
+
+The initial validation profile reported `CER` of 7.7934% and `WER` of 26.9213%.
+
+Subsequent research investigated character confusions, forced alignment, difficult character crops and alternative image preprocessing methods.
+
+The quantitative `CLAHE` experiment found that the evaluated inference-time `CLAHE` configuration increased both `CER` and `WER` compared with the `INTER_AREA` baseline.
+
+Therefore, `INTER_AREA` remains the current preprocessing baseline.
+
+The immediate research priority is to reconcile the small discrepancy between validation evaluation runs and then continue with sample-level error analysis.
+
+SUTRAYA is still under active development. The current results represent progress on the SHIE handwritten English line-recognition subsystem, not completion of the entire SUTRAYA product.
+
+The central objective remains to build a reliable, independently developed handwriting intelligence engine that can serve as the foundation for SUTRAYA's larger document understanding platform.
+
+---
+
+## 🛠️ Documentation Maintenance
+
+This README is the evolving technical record of SUTRAYA. Update it whenever a significant architecture change, training run, evaluation, error analysis or experiment is completed. Keep detailed experiment outputs in their corresponding `experiments/` directories and link them from the relevant experiment record.
+
+**Last updated:** 6 December 2026  
+**Current focus:** SHIE validation reproducibility and sample-level error analysis.
