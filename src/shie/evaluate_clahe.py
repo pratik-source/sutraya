@@ -157,7 +157,10 @@ def predict_dataset(model, loader, decoder, device, label):
         )
         input_lengths = batch["input_lengths"]
 
-        logits = model(images)
+        logits = model(
+            images,
+            input_lengths=input_lengths
+        )
         batch_predictions = decoder.decode_batch(
             logits,
             input_lengths=input_lengths,

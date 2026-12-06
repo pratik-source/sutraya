@@ -1,6 +1,6 @@
 # 🧠 SUTRAYA
 
-> **AI Research, Development & Experimentation Log**  
+> **AI Research, Development & Experimentation Log**
 > Building an intelligent personal knowledge platform — from handwritten documents to searchable, understandable digital knowledge.
 
 <p align="center">
@@ -10,13 +10,13 @@
   <img src="https://img.shields.io/badge/Documentation-v1.0-475569?style=for-the-badge" alt="Documentation version 1.0">
 </p>
 
-| Project information | Details |
-|---|---|
-| **Domain** | Artificial Intelligence and Machine Learning |
-| **Current development phase** | SHIE — Handwriting Intelligence Engine |
-| **Documentation version** | 1.0 |
-| **Documentation date** | 6 December 2026 |
-| **Project status** | Active development |
+| Project information                 | Details                                      |
+| ----------------------------------- | -------------------------------------------- |
+| **Domain**                    | Artificial Intelligence and Machine Learning |
+| **Current development phase** | SHIE — Handwriting Intelligence Engine      |
+| **Documentation version**     | 1.0                                          |
+| **Documentation date**        | 6 December 2026                              |
+| **Project status**            | Active development                           |
 
 ---
 
@@ -182,21 +182,21 @@ The project also provides opportunities for future product development beyond th
 
 The planned platform contains several major capabilities.
 
-| Capability | Description |
-|---|---|
-| Notebook Scanner | Capture notebook pages using a mobile camera |
-| Handwriting Recognition | Convert handwriting into digital text |
-| Printed OCR | Extract printed text |
-| PDF Generation | Create searchable and editable documents |
-| Document Chat | Ask questions about uploaded documents |
-| Global Search | Search information across stored PDFs |
-| Contextual Memory | Preserve relevant previous problem-solving context |
-| Mathematical Solving | Understand and solve mathematical questions |
-| Diagram Understanding | Interpret flowcharts and diagrams |
-| Table Understanding | Extract and understand tabular information |
-| Equation Recognition | Understand mathematical expressions |
-| Text-to-Speech | Read documents aloud |
-| Document Editing | Correct and modify recognized document content |
+| Capability              | Description                                        |
+| ----------------------- | -------------------------------------------------- |
+| Notebook Scanner        | Capture notebook pages using a mobile camera       |
+| Handwriting Recognition | Convert handwriting into digital text              |
+| Printed OCR             | Extract printed text                               |
+| PDF Generation          | Create searchable and editable documents           |
+| Document Chat           | Ask questions about uploaded documents             |
+| Global Search           | Search information across stored PDFs              |
+| Contextual Memory       | Preserve relevant previous problem-solving context |
+| Mathematical Solving    | Understand and solve mathematical questions        |
+| Diagram Understanding   | Interpret flowcharts and diagrams                  |
+| Table Understanding     | Extract and understand tabular information         |
+| Equation Recognition    | Understand mathematical expressions                |
+| Text-to-Speech          | Read documents aloud                               |
+| Document Editing        | Correct and modify recognized document content     |
 
 These are planned product capabilities. They are not all implemented yet.
 
@@ -244,26 +244,26 @@ The following environment was used during the SHIE development stage.
 
 ### 6.1 Hardware
 
-| Component | Configuration |
-|---|---|
-| GPU | NVIDIA GeForce GTX 1650 |
-| GPU Memory | 4 GB |
-| System RAM | 8 GB |
-| GPU Driver | 592.82 |
-| `CUDA` reported by NVIDIA driver | 13.1 |
-| Development Platform | Windows |
+| Component                          | Configuration           |
+| ---------------------------------- | ----------------------- |
+| GPU                                | NVIDIA GeForce GTX 1650 |
+| GPU Memory                         | 4 GB                    |
+| System RAM                         | 8 GB                    |
+| GPU Driver                         | 592.82                  |
+| `CUDA` reported by NVIDIA driver | 13.1                    |
+| Development Platform               | Windows                 |
 
 ### 6.2 Software
 
-| Component | Configuration |
-|---|---|
-| Operating System | Windows |
-| Python | 3.13.5 |
-| Virtual Environment | `.venv` |
-| Deep Learning Framework | PyTorch |
-| Computer Vision | OpenCV |
-| Dataset | IAM Handwriting Database |
-| Development Interface | VS Code / PowerShell |
+| Component               | Configuration            |
+| ----------------------- | ------------------------ |
+| Operating System        | Windows                  |
+| Python                  | 3.13.5                   |
+| Virtual Environment     | `.venv`                |
+| Deep Learning Framework | PyTorch                  |
+| Computer Vision         | OpenCV                   |
+| Dataset                 | IAM Handwriting Database |
+| Development Interface   | VS Code / PowerShell     |
 
 The project environment was configured to use GPU acceleration.
 
@@ -313,15 +313,15 @@ Experimental outputs are maintained under:
 
 Important known files and directories include:
 
-| Path | Purpose |
-|---|---|
-| `src/shie/` | SHIE implementation |
-| `src/preprocessing/export_iam.py` | IAM dataset export |
-| `datasets/iam/` | IAM dataset files |
-| `configs/shie_vocabulary.json` | Character vocabulary |
-| `checkpoints/shie/best_model.pth` | Best recorded checkpoint |
+| Path                                     | Purpose                    |
+| ---------------------------------------- | -------------------------- |
+| `src/shie/`                            | SHIE implementation        |
+| `src/preprocessing/export_iam.py`      | IAM dataset export         |
+| `datasets/iam/`                        | IAM dataset files          |
+| `configs/shie_vocabulary.json`         | Character vocabulary       |
+| `checkpoints/shie/best_model.pth`      | Best recorded checkpoint   |
 | `checkpoints/shie/last_checkpoint.pth` | Latest training checkpoint |
-| `experiments/shie/` | Experimental outputs |
+| `experiments/shie/`                    | Experimental outputs       |
 
 The complete project directory listing was previously captured in tree.txt.
 
@@ -400,11 +400,11 @@ The export process prepared the IAM data for the SHIE training pipeline.
 The exported dataset contains:
 
 | Dataset Split | Number of Samples |
-|---|---|
-| Training | 6,482 |
-| Validation | 976 |
-| Testing | 2,915 |
-| Total | 10,373 |
+| ------------- | ----------------- |
+| Training      | 6,482             |
+| Validation    | 976               |
+| Testing       | 2,915             |
+| Total         | 10,373            |
 
 The exported dataset audit reported:
 
@@ -420,12 +420,12 @@ This is important because vocabulary construction must not use validation or tes
 
 Recorded vocabulary statistics:
 
-| Property | Value |
-|---|---|
-| Training vocabulary characters | 79 |
-| `CTC` blank class | 1 |
-| Total output classes | 80 |
-| Blank index | 0 |
+| Property                       | Value |
+| ------------------------------ | ----- |
+| Training vocabulary characters | 79    |
+| `CTC` blank class            | 1     |
+| Total output classes           | 80    |
+| Blank index                    | 0     |
 
 The vocabulary configuration is maintained in:
 
@@ -495,11 +495,11 @@ A Bidirectional Long Short-Term Memory network processes the sequence.
 
 Recorded configuration:
 
-| Parameter | Value |
-|---|---|
-| Hidden Size | 256 |
-| Number of Layers | 2 |
-| Direction | Bidirectional |
+| Parameter        | Value         |
+| ---------------- | ------------- |
+| Hidden Size      | 256           |
+| Number of Layers | 2             |
+| Direction        | Bidirectional |
 
 The forward LSTM processes the sequence from left to right.
 
@@ -699,14 +699,14 @@ Feasibility: 100%
 
 The audit covered 7,458 training and validation samples.
 
-| Statistic | Training | Validation |
-|---|---|---|
-| Samples | 6,482 | 976 |
-| Average input length | 233.97 | 244.41 |
-| Average target length | 43.39 | 43.11 |
-| Average slack | 189.80 | 200.49 |
-| Minimum slack | 16 | 15 |
-| `CTC` infeasible samples | 0 | 0 |
+| Statistic                  | Training | Validation |
+| -------------------------- | -------- | ---------- |
+| Samples                    | 6,482    | 976        |
+| Average input length       | 233.97   | 244.41     |
+| Average target length      | 43.39    | 43.11      |
+| Average slack              | 189.80   | 200.49     |
+| Minimum slack              | 16       | 15         |
+| `CTC` infeasible samples | 0        | 0          |
 
 The minimum recorded slack was positive.
 
@@ -742,10 +742,10 @@ The model training pipeline maintains checkpoints.
 
 Important files:
 
-| Checkpoint | Purpose |
-|---|---|
-| best_model.pth | Best recorded validation checkpoint |
-| last_checkpoint.pth | Latest training state |
+| Checkpoint          | Purpose                             |
+| ------------------- | ----------------------------------- |
+| best_model.pth      | Best recorded validation checkpoint |
+| last_checkpoint.pth | Latest training state               |
 
 ### 13.3 Best Checkpoint
 
@@ -797,23 +797,23 @@ Lower `WER` indicates better word recognition.
 
 The recorded initial validation profile was:
 
-| Metric | Result |
-|---|---|
-| Validation Samples | 976 |
-| `CER` | 7.7934% |
-| `WER` | 26.9213% |
-| Reference Characters | 42,074 |
-| Reference Words | 8,900 |
-| Exact Transcriptions | 144 |
+| Metric               | Result   |
+| -------------------- | -------- |
+| Validation Samples   | 976      |
+| `CER`              | 7.7934%  |
+| `WER`              | 26.9213% |
+| Reference Characters | 42,074   |
+| Reference Words      | 8,900    |
+| Exact Transcriptions | 144      |
 
 The recorded character error distribution was:
 
-| Error Type | Count |
-|---|---|
+| Error Type    | Count |
+| ------------- | ----- |
 | Substitutions | 2,187 |
-| Deletions | 710 |
-| Insertions | 382 |
-| Total Errors | 3,279 |
+| Deletions     | 710   |
+| Insertions    | 382   |
+| Total Errors  | 3,279 |
 
 The recorded word-level edit errors totalled 2,396.
 
@@ -821,14 +821,14 @@ The recorded word-level edit errors totalled 2,396.
 
 The validation analysis also showed:
 
-| Statistic | Result |
-|---|---|
-| Median `CER` | 6.667% |
+| Statistic               | Result |
+| ----------------------- | ------ |
+| Median `CER`          | 6.667% |
 | 75th Percentile `CER` | 11.11% |
 | 90th Percentile `CER` | 16.95% |
 | 95th Percentile `CER` | 20.61% |
 | 99th Percentile `CER` | 33.33% |
-| Maximum `CER` | 64.29% |
+| Maximum `CER`         | 64.29% |
 
 The results indicate that the model performs considerably better on some handwriting samples than others.
 
@@ -836,35 +836,60 @@ The results indicate that the model performs considerably better on some handwri
 
 The validation samples were divided into width categories.
 
-| Category | Samples | CER | WER |
-|---|---|---|---|
-| Short | 596 | 8.9663% | 29.6317% |
-| Medium | 379 | 6.1121% | 22.9485% |
-| Long | 1 | Not statistically meaningful | Not statistically meaningful |
+| Category | Samples | CER                          | WER                          |
+| -------- | ------- | ---------------------------- | ---------------------------- |
+| Short    | 596     | 8.9663%                      | 29.6317%                     |
+| Medium   | 379     | 6.1121%                      | 22.9485%                     |
+| Long     | 1       | Not statistically meaningful | Not statistically meaningful |
 
 The short category showed worse recognition performance than the medium category.
 
 However, the long category contains only one sample, so no meaningful general conclusion can be drawn from it.
 
-### 14.6 Important Evaluation Observation
+### 14.6 Validation Baseline Discrepancy — Resolved
 
-The initial profile and a later preprocessing experiment reported slightly different baseline metrics.
+A discrepancy was initially observed between the original validation profile and the baseline reported by the first quantitative CLAHE experiment.
 
-Initial profile:
+Initial validation profile:
 
-`CER`: 7.7934%
+- CER: 7.7934%
+- WER: 26.9213%
 
-`WER`: 26.9213%
+The first CLAHE experiment reported a different INTER_AREA baseline:
 
-`CLAHE` experiment baseline:
+- CER: 7.9408%
+- WER: 27.7416%
 
-`CER`: 7.9408%
+A source-code investigation identified an inconsistent BiLSTM inference implementation in `src/shie/evaluate_clahe.py`.
 
-`WER`: 27.7416%
+The original implementation called:
 
-This discrepancy is currently under investigation.
+```python
+logits = model(images)
+```
 
-The two measurements should not be treated as perfectly interchangeable until their evaluation pipelines have been compared.
+However, the validation profiling implementation passed the actual input sequence lengths:
+
+```python
+logits = model(
+    images,
+    input_lengths=input_lengths
+)
+```
+
+The model uses packed sequences when input lengths are supplied. Without these lengths, the BiLSTM processes padded sequence regions, which can affect its backward recurrent computations.
+
+The CLAHE evaluation implementation was corrected to use length-aware inference.
+
+After correction, the INTER_AREA baseline reproduced the original validation profile:
+
+- CER: 7.793412%
+- WER: 26.921348%
+- Validation samples: 976
+
+**Conclusion:** The baseline discrepancy was resolved. Length-aware inference is required for consistent SHIE validation.
+
+The original test dataset remained untouched throughout this investigation.
 
 ## 15. Character-Level Error Analysis
 
@@ -881,12 +906,12 @@ The objective was to identify character pairs that the model frequently confuses
 The analysis identified the following major substitution patterns:
 
 | Actual Character | Predicted Character | Recorded Occurrences |
-|---|---|---|
-| a | o | 92 |
-| u | n | 59 |
-| o | a | 51 |
-| r | s | 45 |
-| m | n | 34 |
+| ---------------- | ------------------- | -------------------- |
+| a                | o                   | 92                   |
+| u                | n                   | 59                   |
+| o                | a                   | 51                   |
+| r                | s                   | 45                   |
+| m                | n                   | 34                   |
 
 Some counts may vary slightly between alignment runs because edit-distance alignment can have different valid tie-breaking paths.
 
@@ -970,13 +995,13 @@ The resulting spans should not be treated as manually verified character boundar
 
 The successful analysis reported:
 
-| Metric | Result |
-|---|---|
-| Validation Samples | 976 |
-| Successful Alignments | 976 |
-| Alignment Failures | 0 |
-| Substitution Pairs | 610 |
-| Annotated Lines | 832 |
+| Metric                | Result |
+| --------------------- | ------ |
+| Validation Samples    | 976    |
+| Successful Alignments | 976    |
+| Alignment Failures    | 0      |
+| Substitution Pairs    | 610    |
+| Annotated Lines       | 832    |
 
 The alignment analysis also reported:
 
@@ -1023,12 +1048,12 @@ This ensures that the crops come from the original grayscale images rather than 
 The analysis generated 20 examples for each of the following confusion pairs:
 
 | Confusion Pair | Crops |
-|---|---|
-| a → o | 20 |
-| u → n | 20 |
-| o → a | 20 |
-| r → s | 20 |
-| m → n | 20 |
+| -------------- | ----- |
+| a → o         | 20    |
+| u → n         | 20    |
+| o → a         | 20    |
+| r → s         | 20    |
+| m → n         | 20    |
 
 Total
 
@@ -1127,13 +1152,13 @@ Tile grid size: 8 × 8
 The experiment generated 20 comparisons for each of the five major confusion pairs.
 
 | Confusion Pair | Comparisons | Skipped |
-|---|---|---|
-| a → o | 20 | 0 |
-| u → n | 20 | 0 |
-| o → a | 20 | 0 |
-| r → s | 20 | 0 |
-| m → n | 20 | 0 |
-| Total | 100 | 0 |
+| -------------- | ----------- | ------- |
+| a → o         | 20          | 0       |
+| u → n         | 20          | 0       |
+| o → a         | 20          | 0       |
+| r → s         | 20          | 0       |
+| m → n         | 20          | 0       |
+| Total          | 100         | 0       |
 
 The output included:
 
@@ -1217,19 +1242,19 @@ The test split was not accessed.
 
 ### 19.5 Experimental Configuration
 
-| Parameter | Value |
-|---|---|
-| Dataset | IAM Validation |
-| Validation Samples | 976 |
-| Checkpoint | best_model.pth |
-| Checkpoint Epoch | 13 |
-| Device | `CUDA` |
-| GPU | NVIDIA GTX 1650 |
-| Target Image Height | 32 |
-| `CLAHE` Clip Limit | 2.0 |
-| `CLAHE` Tile Grid | 8 × 8 |
-| Training Performed | No |
-| Test Split Accessed | No |
+| Parameter            | Value           |
+| -------------------- | --------------- |
+| Dataset              | IAM Validation  |
+| Validation Samples   | 976             |
+| Checkpoint           | best_model.pth  |
+| Checkpoint Epoch     | 13              |
+| Device               | `CUDA`        |
+| GPU                  | NVIDIA GTX 1650 |
+| Target Image Height  | 32              |
+| `CLAHE` Clip Limit | 2.0             |
+| `CLAHE` Tile Grid  | 8 × 8          |
+| Training Performed   | No              |
+| Test Split Accessed  | No              |
 
 ### 19.6 CLAHE Operation Order
 
@@ -1255,35 +1280,35 @@ It does not represent a model trained with `CLAHE`.
 
 **Character Error Rate**
 
-| Preprocessing | CER |
-|---|---|
+| Preprocessing  | CER       |
+| -------------- | --------- |
 | `INTER_AREA` | 7.940771% |
-| `CLAHE` | 9.088748% |
+| `CLAHE`      | 9.088748% |
 
 **Word Error Rate**
 
-| Preprocessing | WER |
-|---|---|
+| Preprocessing  | WER        |
+| -------------- | ---------- |
 | `INTER_AREA` | 27.741573% |
-| `CLAHE` | 30.325843% |
+| `CLAHE`      | 30.325843% |
 
 **Error Counts**
 
-| Error Type | INTER_AREA | CLAHE |
-|---|---|---|
-| Character Substitutions | 2,188 | 2,560 |
-| Character Deletions | 776 | 831 |
-| Character Insertions | 377 | 433 |
-| Total Character Errors | 3,341 | 3,824 |
-| Word Substitutions | 2,072 | 2,270 |
-| Word Deletions | 304 | 335 |
-| Word Insertions | 93 | 94 |
-| Total Word Errors | 2,469 | 2,699 |
+| Error Type              | INTER_AREA | CLAHE |
+| ----------------------- | ---------- | ----- |
+| Character Substitutions | 2,188      | 2,560 |
+| Character Deletions     | 776        | 831   |
+| Character Insertions    | 377        | 433   |
+| Total Character Errors  | 3,341      | 3,824 |
+| Word Substitutions      | 2,072      | 2,270 |
+| Word Deletions          | 304        | 335   |
+| Word Insertions         | 93         | 94    |
+| Total Word Errors       | 2,469      | 2,699 |
 
 **Absolute Metric Changes**
 
-| Metric | Change |
-|---|---|
+| Metric  | Change                    |
+| ------- | ------------------------- |
 | `CER` | +1.1480 percentage points |
 | `WER` | +2.5843 percentage points |
 
@@ -1293,10 +1318,10 @@ Positive changes indicate worse performance.
 
 The experiment reported:
 
-| Metric | Relative Change |
-|---|---|
+| Metric  | Relative Change   |
+| ------- | ----------------- |
 | `CER` | 14.4567% increase |
-| `WER` | 9.3155% increase |
+| `WER` | 9.3155% increase  |
 
 **Prediction Changes**
 
@@ -1352,23 +1377,113 @@ The experiment generated:
 
 The JSON summary records the configuration, checkpoint, metrics, error counts and experiment safeguards.
 
+### 19.11 Corrected Evaluation After Inference Fix
+
+Following the discovery of inconsistent BiLSTM inference, the evaluation implementation was corrected to pass actual input sequence lengths to the model.
+
+The corrected inference call uses:
+
+```python
+logits = model(
+    images,
+    input_lengths=input_lengths
+)
+```
+
+The experiment was executed again using the same checkpoint, validation dataset and CLAHE configuration.
+
+#### Corrected Experimental Results
+
+| Metric             | INTER_AREA |      CLAHE |
+| ------------------ | ---------: | ---------: |
+| Validation Samples |        976 |        976 |
+| CER                |  7.793412% |  8.996055% |
+| WER                | 26.921348% | 29.887640% |
+| Character Errors   |      3,279 |      3,785 |
+| Word Errors        |      2,396 |      2,660 |
+
+#### Character Error Distribution
+
+| Error Type    | INTER_AREA | CLAHE |
+| ------------- | ---------: | ----: |
+| Substitutions |      2,187 | 2,572 |
+| Deletions     |        710 |   760 |
+| Insertions    |        382 |   453 |
+| Total         |      3,279 | 3,785 |
+
+#### Word Error Distribution
+
+| Error Type    | INTER_AREA | CLAHE |
+| ------------- | ---------: | ----: |
+| Substitutions |      2,054 | 2,285 |
+| Deletions     |        235 |   261 |
+| Insertions    |        107 |   114 |
+| Total         |      2,396 | 2,660 |
+
+#### Performance Change
+
+| Metric |           Absolute Change | Relative Error Increase |
+| ------ | ------------------------: | ----------------------: |
+| CER    | +1.2026 percentage points |                  15.43% |
+| WER    | +2.9663 percentage points |                  11.02% |
+
+Predictions changed in 673 out of 976 validation samples.
+
+#### Experimental Interpretation
+
+The corrected INTER_AREA baseline reproduced the original validation profile:
+
+- Original validation CER: 7.7934%
+- Corrected INTER_AREA CER: 7.7934%
+- Original validation WER: 26.9213%
+- Corrected INTER_AREA WER: 26.9213%
+
+This confirms that the inference inconsistency was successfully corrected.
+
+The evaluated inference-time CLAHE configuration increased both CER and WER.
+
+Therefore, CLAHE did not improve the recognition performance of the existing checkpoint.
+
+The current INTER_AREA preprocessing pipeline will remain the reference baseline.
+
+This result applies specifically to inference-time CLAHE applied to a model trained using INTER_AREA preprocessing. It does not establish whether a separately trained model using CLAHE could perform better.
+
+#### Experimental Safeguards
+
+- Validation split only.
+- Test split not accessed.
+- No additional model training.
+- Same epoch-13 checkpoint.
+- Same model architecture.
+- Length-aware BiLSTM inference used in both conditions.
+
+#### Output Files
+
+- `experiments/shie/clahe_validation/predictions_comparison.csv`
+- `experiments/shie/clahe_validation/summary.json`
+
+**Final Decision:** Retain INTER_AREA as the SHIE preprocessing baseline.
+
 ## 20. Experimental Findings and Technical Decisions
 
 ---
 
 This section records the major findings from the development process.
 
-| No. | Finding | Technical Decision |
-|---|---|---|
-| 1 | The IAM dataset was successfully exported | Use the exported dataset for SHIE |
-| 2 | Vocabulary contains 79 characters plus blank | Maintain 80 output classes |
-| 3 | `CTC` feasibility audit found no infeasible samples | Retain current horizontal stride |
-| 4 | `CNN`-`BiLSTM`-`CTC` forward and backward operations worked | Continue with the current architecture |
-| 5 | Best recorded checkpoint was epoch 13 | Use it for current analysis |
-| 6 | Several character pairs are frequently confused | Prioritize character-level error analysis |
-| 7 | Forced alignment succeeded on all validation samples | Use approximate spans for visual analysis |
-| 8 | Visual `CLAHE` comparison did not prove accuracy improvement | Conduct quantitative evaluation |
-| 9 | Quantitative `CLAHE` inference increased `CER` and `WER` | Retain `INTER_AREA` baseline |
+| No. | Finding                                                                          | Technical Decision                                                           |
+| --- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 1   | The IAM dataset was successfully exported                                        | Use the exported dataset for SHIE                                            |
+| 2   | Vocabulary contains 79 characters plus blank                                     | Maintain 80 output classes                                                   |
+| 3   | `CTC` feasibility audit found no infeasible samples                            | Retain current horizontal stride                                             |
+| 4   | `CNN`-`BiLSTM`-`CTC` forward and backward operations worked                | Continue with the current architecture                                       |
+| 5   | Best recorded checkpoint was epoch 13                                            | Use it for current analysis                                                  |
+| 6   | Several character pairs are frequently confused                                  | Prioritize character-level error analysis                                    |
+| 7   | Forced alignment succeeded on all validation samples                             | Use approximate spans for visual analysis                                    |
+| 8   | Visual `CLAHE` comparison did not prove accuracy improvement                   | Conduct quantitative evaluation                                              |
+| 9   | Quantitative `CLAHE` inference increased `CER` and `WER`                   | Retain `INTER_AREA` baseline                                               |
+| 10  | Baseline discrepancy was traced to missing BiLSTM input lengths during inference | Use length-aware inference consistently                                      |
+| 11  | Corrected INTER_AREA evaluation reproduced the original validation profile       | Accept 7.7934% CER and 26.9213% WER as the reproducible validation reference |
+| 12  | Inference-time CLAHE increased both CER and WER                                  | Retain INTER_AREA preprocessing for the current checkpoint                   |
 
 ### 20.1 Important Principle
 
@@ -1395,24 +1510,32 @@ SHIE is the active development focus within SUTRAYA. The core line-recognition p
 
 - **Current model:** CNN + BiLSTM + CTC.
 - **Dataset:** IAM handwritten English lines.
-- **Best recorded checkpoint:** epoch 13 (`checkpoints/shie/best_model.pth`).
+- **Best recorded checkpoint:** Epoch 13 (`checkpoints/shie/best_model.pth`).
 - **Current preprocessing baseline:** INTER_AREA.
-- **Immediate priority:** reconcile validation metrics and inspect sample-level prediction differences.
+- **Inference implementation:** Length-aware BiLSTM inference.
+- **Validation baseline:** 7.7934% CER and 26.9213% WER.
+- **Latest completed experiment:** Corrected INTER_AREA vs CLAHE validation comparison.
+- **Latest experimental finding:** Inference-time CLAHE degraded recognition performance.
+- **Next research priority:** Investigate character-level recognition errors and controlled model improvements.
 
 ### 21.3 Current Performance Reference
 
-Two validation measurements are currently recorded.
+The corrected validation evaluation established a reproducible performance baseline.
 
-| Evaluation Run | CER | WER |
-|---|---|---|
-| Initial validation profile | 7.7934% | 26.9213% |
-| `CLAHE` experiment baseline | 7.9408% | 27.7416% |
+| Evaluation Condition          |     CER |      WER |
+| ----------------------------- | ------: | -------: |
+| Original validation profile   | 7.7934% | 26.9213% |
+| Corrected INTER_AREA baseline | 7.7934% | 26.9213% |
+| Corrected CLAHE inference     | 8.9961% | 29.8876% |
 
-The second row is the controlled baseline for the `CLAHE` comparison.
+The corrected INTER_AREA evaluation matches the original validation profile.
 
-The difference between these runs is pending investigation.
+Therefore, the current reproducible validation reference is:
 
-Neither value should be described as final test-set performance.
+- **CER:** 7.7934%
+- **WER:** 26.9213%
+
+These are validation results, not independent test-set results.
 
 ## 22. Pending Work and Future Research
 
@@ -1445,6 +1568,50 @@ Input-length handling.
 Reference text normalization.
 
 The objective is to establish a reproducible validation baseline.
+
+### Investigation Finding — Inconsistent BiLSTM Inference
+
+During the investigation of the difference between the original validation profiler and the CLAHE experiment, an inference inconsistency was identified.
+
+**Root cause:**
+
+- `profile_validation.py` passed `input_lengths` to `SHIEModel.forward()`.
+- `evaluate_clahe.py` initially called the model without `input_lengths`.
+- Without sequence lengths, the BiLSTM processed padded timesteps as part of the sequence.
+- Although the CTC decoder truncated predictions using valid input lengths, this could not reverse the influence of padded timesteps on the BiLSTM output.
+
+**Correction:**
+
+The CLAHE evaluation script was updated to pass the actual sequence lengths:
+
+```python
+logits = model(
+    images,
+    input_lengths=input_lengths
+)
+```
+
+**Impact:**
+
+The earlier CLAHE comparison is considered preliminary because its inference procedure differed from the original validation profiler. Both INTER_AREA and CLAHE conditions must be rerun using length-aware inference before drawing conclusions.
+
+No model architecture, checkpoint, training configuration, or dataset split was changed during this investigation.
+
+#### Investigation Resolution
+
+The source-code investigation identified that `evaluate_clahe.py` was not passing actual input lengths to the BiLSTM model.
+
+The inference implementation was corrected to pass `input_lengths`.
+
+After rerunning the experiment:
+
+- The INTER_AREA baseline reproduced the original validation CER of 7.7934%.
+- The INTER_AREA baseline reproduced the original validation WER of 26.9213%.
+- The baseline discrepancy was successfully resolved.
+
+**Status:** Resolved.
+
+The corrected CLAHE experiment is documented in Section 19.11.
 
 ### 22.2 Sample-Level CLAHE Analysis
 
@@ -1631,5 +1798,5 @@ The central objective remains to build a reliable, independently developed handw
 
 This README is the evolving technical record of SUTRAYA. Update it whenever a significant architecture change, training run, evaluation, error analysis or experiment is completed. Keep detailed experiment outputs in their corresponding `experiments/` directories and link them from the relevant experiment record.
 
-**Last updated:** 6 December 2026  
+**Last updated:** 6 December 2026
 **Current focus:** SHIE validation reproducibility and sample-level error analysis.
