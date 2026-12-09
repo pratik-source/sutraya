@@ -1612,27 +1612,254 @@ Source module:
 
 `src/shie/analyze_clahe_impact.py`
 
+### 19.13 Validation Difficulty and Preprocessing Impact Analysis
+
+**Objective:** Investigate whether CLAHE's effect on SHIE recognition varies with reference transcription length and the existing model's baseline recognition difficulty.
+
+**Input:**
+
+- `experiments/shie/clahe_validation/predictions_comparison.csv`
+- 976 validation samples.
+- Existing INTER_AREA and CLAHE predictions and per-sample CER/WER values.
+
+**Methodology:**
+
+1. Grouped samples into four approximately equal-sized reference-length quartiles (Q1–Q4).
+2. Grouped samples by baseline CER:
+   - Exact: CER = 0%.
+   - Very low: 0% < CER <= 5%.
+   - Low: 5% < CER <= 10%.
+   - Moderate: 10% < CER <= 20%.
+   - High: CER > 20%.
+3. Compared mean and median sample-level CER/WER changes and the counts of improved, degraded and unchanged samples.
+4. Used the existing prediction comparison CSV. No model inference or training was performed.
+
+**Reference-length results:**
+
+| Group | Samples | INTER_AREA mean CER | CLAHE mean CER | CER change |
+| ----- | ------: | ------------------: | -------------: | ---------: |
+| Q1    |     244 |             8.7835% |       11.3864% | +2.6029 pp |
+| Q2    |     244 |             7.0427% |        8.4452% | +1.4025 pp |
+| Q3    |     244 |             7.7445% |        8.8608% | +1.1163 pp |
+| Q4    |     244 |             8.1932% |        8.8835% | +0.6903 pp |
+
+All four reference-length groups experienced higher mean CER and WER under CLAHE. Q1 showed the largest mean CER deterioration, while Q4 showed the smallest. The quartiles are rank-based; their exact character-length boundaries were not recorded in this experiment.
+
+**Baseline-difficulty results:**
+
+| Baseline difficulty | Samples | INTER_AREA mean CER | CLAHE mean CER | CER change |
+| ------------------- | ------: | ------------------: | -------------: | ---------: |
+| Exact               |     144 |             0.0000% |        1.8939% | +1.8939 pp |
+| Very low            |     246 |             3.2856% |        4.6457% | +1.3601 pp |
+| Low                 |     305 |             7.5343% |        8.9065% | +1.3722 pp |
+| Moderate            |     228 |            13.9949% |       15.7874% | +1.7925 pp |
+| High                |      53 |            27.4214% |       27.1121% | -0.3093 pp |
+
+The Exact, Very low, Low and Moderate groups experienced higher mean CER under CLAHE. The High group showed a small mean CER improvement of 0.3093 percentage points and a mean WER improvement of 0.9425 percentage points.
+
+In the High group:
+
+- 22 samples improved in CER.
+- 17 samples degraded in CER.
+- 14 samples remained unchanged.
+
+The High group contains only 53 samples, so this small improvement is exploratory and does not justify changing the preprocessing pipeline.
+
+**Important observations:**
+
+- CLAHE degraded all four reference-length groups on mean CER.
+- The largest reference-length-group deterioration occurred in Q1 (+2.6029 percentage points).
+- The Exact group contained 144 baseline-correct samples; 43 became worse under CLAHE and 101 remained unchanged.
+- The High baseline-difficulty group showed a small improvement, but its limited sample count requires further investigation.
+- Median sample-level CER and WER changes were zero across all reported groups.
+- The difficulty bands are defined using baseline CER, so their results are descriptive comparisons and do not establish a causal relationship between difficulty and CLAHE response.
+- These are macro-averaged sample-level measurements and must not be confused with aggregate micro-averaged validation CER/WER.
+
+**Conclusion:**
+
+The grouped analysis supports retaining INTER_AREA for the existing SHIE checkpoint. CLAHE worsened mean recognition performance across every reference-length quartile and four of the five baseline-difficulty groups. The slight improvement in the High group is insufficient evidence for adopting CLAHE.
+
+**Safety and reproducibility:**
+
+- Validation split only.
+- Test split not accessed.
+- No model loaded.
+- No inference performed.
+- No training performed.
+- No checkpoint modified.
+
+**Output files:**
+
+- `experiments/shie/validation_difficulty/sample_difficulty_analysis.csv`
+- `experiments/shie/validation_difficulty/summary.json`
+
+**Script:** `src/shie/analyze_validation_difficulty.py`
+
+## 19.14 Experiment 21 — Original Image Characteristics and Recognition Difficulty Analysis
+
+**Date:** 2026-12-09
+**Dataset:** IAM Validation Split
+**Samples Analyzed:** 976
+**Model Inference:** Not performed
+**Training:** Not performed
+**Test Split Accessed:** No
+
+### Objective
+
+Investigate whether measurable characteristics of original IAM handwritten line images are associated with SHIE baseline recognition difficulty.
+
+The analysis uses the original grayscale images before SHIE resizing or any additional preprocessing.
+
+### Image Characteristics
+
+The following features were extracted:
+
+1. Original image width.
+2. Original image height.
+3. Aspect ratio.
+4. Mean grayscale brightness.
+5. Grayscale standard deviation.
+6. Intensity range (95th percentile - 5th percentile).
+7. Dark pixel ratio at threshold 128.
+8. Dark pixel ratio at threshold 200.
+9. Approximate Otsu foreground/ink ratio.
+
+### Methodology
+
+- Loaded existing validation annotations and baseline prediction results.
+- Matched records using `sample_id`.
+- Retrieved original images through their annotation `image_path`.
+- Verified actual image dimensions against annotation metadata.
+- Extracted grayscale image characteristics.
+- Calculated Spearman rank correlations between image features and baseline CER/WER.
+- Generated feature-wise rank quartile comparisons.
+- No model loading, inference, training, or test-set access.
+
+### Validation Integrity
+
+- Validation samples: 976
+- Matched prediction records: 976
+- Image dimension metadata mismatches: 0
+- Test split accessed: No
+
+### Baseline Metrics
+
+| Metric            |   Result |
+| ----------------- | -------: |
+| Mean sample CER   |  7.9410% |
+| Median sample CER |  6.6667% |
+| Mean sample WER   | 27.4812% |
+| Median sample WER | 25.0000% |
+
+### Strongest Spearman Correlations
+
+| Feature                      | Target | Correlation |
+| ---------------------------- | ------ | ----------: |
+| Original width               | CER    |   -0.223756 |
+| Aspect ratio                 | CER    |   -0.223756 |
+| Intensity range              | CER    |   -0.176513 |
+| Otsu ink ratio               | CER    |   -0.172201 |
+| Dark pixel ratio (200)       | CER    |   -0.169643 |
+| Original width               | WER    |   -0.160974 |
+| Dark pixel ratio (128)       | CER    |   -0.142532 |
+| Intensity range              | WER    |   -0.128241 |
+| Grayscale standard deviation | CER    |   -0.124674 |
+
+### Observations
+
+1. Original image width showed the strongest observed negative association with baseline CER (Spearman ρ = -0.223756).
+2. Aspect ratio showed an identical correlation with CER.
+3. Grayscale intensity range and approximate ink occupancy also showed weak negative associations with CER.
+4. The observed relationships are weak and do not establish causal relationships.
+5. Image width may be confounded by reference transcription length.
+6. Identical width and aspect-ratio correlations require further investigation of original image-height distribution.
+
+### Research Limitations
+
+- Image-level ink ratios are approximate measurements, not actual handwriting stroke segmentation.
+- Correlation does not establish causation.
+- Reference transcription length may influence the observed relationships.
+- The analysis does not establish that wider images or darker handwriting improve recognition.
+
+### Output Files
+
+- `experiments/shie/image_characteristics/image_characteristics_analysis.csv`
+- `experiments/shie/image_characteristics/feature_correlations.csv`
+- `experiments/shie/image_characteristics/feature_quartile_analysis.csv`
+- `experiments/shie/image_characteristics/summary.json`
+
+### Conclusion
+
+Experiment 21 established a descriptive relationship between original IAM image characteristics and baseline recognition difficulty.
+
+Original image width was the strongest observed feature associated with CER. However, reference-length confounding must be investigated before interpreting this relationship as an image-quality effect.
+
+The existing SHIE model and INTER_AREA preprocessing configuration remain unchanged.
+
+### 19.14.1 Original Image Height and Quartile Analysis
+
+Additional diagnostic analysis was performed on the original dimensions and feature quartiles of the 976 IAM validation images.
+
+**Original image height findings:**
+
+- Samples analyzed: 976
+- Mean original height: 128 pixels
+- Standard deviation: 0
+- Minimum height: 128 pixels
+- Maximum height: 128 pixels
+- Unique original heights: 1
+
+All validation images have an identical original height of 128 pixels.
+
+Since aspect ratio is calculated as original width divided by original height, aspect ratio is a constant multiple of original width in this dataset. Consequently, their Spearman correlations are identical and they should not be interpreted as independent findings.
+
+Original height has no variation and is excluded from further correlation analysis.
+
+**Original width quartile findings:**
+
+| Group | Mean Width | Mean Baseline CER | Mean Baseline WER |
+| ----- | ---------: | ----------------: | ----------------: |
+| Q1    |   1,271.48 |          10.4932% |          32.2263% |
+| Q2    |   1,756.91 |           8.1509% |          28.8589% |
+| Q3    |   2,080.92 |           7.4830% |          26.7709% |
+| Q4    |   2,718.18 |           5.6368% |          22.0686% |
+
+Recognition errors decreased consistently across the original-width quartiles.
+
+However, this observation does not establish that wider images inherently improve recognition. Original width may be associated with reference transcription length, which can influence per-sample CER and WER.
+
+**Other image characteristics:**
+
+Intensity range, dark-pixel ratios, and Otsu ink ratio generally showed their lowest mean CER in Q3 rather than Q4. Mean brightness and grayscale standard deviation also displayed non-monotonic patterns.
+
+These results do not justify changing the existing preprocessing pipeline.
+
+**Conclusion:**
+
+The width-related association requires further investigation with reference transcription length controlled. Experiment 22 will use partial Spearman correlation to examine whether image characteristics retain an association with recognition difficulty beyond reference length.
+
 ## 20. Experimental Findings and Technical Decisions
 
 ---
 
 This section records the major findings from the development process.
 
-| No. | Finding                                                                                             | Technical Decision                                                                                                 |
-| --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 1   | The IAM dataset was successfully exported                                                           | Use the exported dataset for SHIE                                                                                  |
-| 2   | Vocabulary contains 79 characters plus blank                                                        | Maintain 80 output classes                                                                                         |
-| 3   | `CTC` feasibility audit found no infeasible samples                                               | Retain current horizontal stride                                                                                   |
-| 4   | `CNN`-`BiLSTM`-`CTC` forward and backward operations worked                                   | Continue with the current architecture                                                                             |
-| 5   | Best recorded checkpoint was epoch 13                                                               | Use it for current analysis                                                                                        |
-| 6   | Several character pairs are frequently confused                                                     | Prioritize character-level error analysis                                                                          |
-| 7   | Forced alignment succeeded on all validation samples                                                | Use approximate spans for visual analysis                                                                          |
-| 8   | Visual `CLAHE` comparison did not prove accuracy improvement                                      | Conduct quantitative evaluation                                                                                    |
-| 9   | Quantitative `CLAHE` inference increased `CER` and `WER`                                      | Retain `INTER_AREA` baseline                                                                                     |
-| 10  | Baseline discrepancy was traced to missing BiLSTM input lengths during inference                    | Use length-aware inference consistently                                                                            |
-| 11  | Corrected INTER_AREA evaluation reproduced the original validation profile                          | Accept 7.7934% CER and 26.9213% WER as the reproducible validation reference                                       |
-| 12  | Inference-time CLAHE increased both CER and WER                                                     | Retain INTER_AREA preprocessing for the current checkpoint                                                         |
-| 13  | Sample-level analysis found 386 CER-degraded samples compared with 164 improved samples under CLAHE | Retain INTER_AREA and investigate targeted handwriting conditions before considering further preprocessing changes |
+| No. | Finding                                                                                                                                                        | Technical Decision                                                                                                 |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1   | The IAM dataset was successfully exported                                                                                                                      | Use the exported dataset for SHIE                                                                                  |
+| 2   | Vocabulary contains 79 characters plus blank                                                                                                                   | Maintain 80 output classes                                                                                         |
+| 3   | `CTC` feasibility audit found no infeasible samples                                                                                                          | Retain current horizontal stride                                                                                   |
+| 4   | `CNN`-`BiLSTM`-`CTC` forward and backward operations worked                                                                                              | Continue with the current architecture                                                                             |
+| 5   | Best recorded checkpoint was epoch 13                                                                                                                          | Use it for current analysis                                                                                        |
+| 6   | Several character pairs are frequently confused                                                                                                                | Prioritize character-level error analysis                                                                          |
+| 7   | Forced alignment succeeded on all validation samples                                                                                                           | Use approximate spans for visual analysis                                                                          |
+| 8   | Visual `CLAHE` comparison did not prove accuracy improvement                                                                                                 | Conduct quantitative evaluation                                                                                    |
+| 9   | Quantitative `CLAHE` inference increased `CER` and `WER`                                                                                                 | Retain `INTER_AREA` baseline                                                                                     |
+| 10  | Baseline discrepancy was traced to missing BiLSTM input lengths during inference                                                                               | Use length-aware inference consistently                                                                            |
+| 11  | Corrected INTER_AREA evaluation reproduced the original validation profile                                                                                     | Accept 7.7934% CER and 26.9213% WER as the reproducible validation reference                                       |
+| 12  | Inference-time CLAHE increased both CER and WER                                                                                                                | Retain INTER_AREA preprocessing for the current checkpoint                                                         |
+| 13  | Sample-level analysis found 386 CER-degraded samples compared with 164 improved samples under CLAHE                                                            | Retain INTER_AREA and investigate targeted handwriting conditions before considering further preprocessing changes |
+| 14  | CLAHE worsened mean CER across all four reference-length quartiles and four of five baseline-difficulty groups; the High group showed only a small improvement | Retain INTER_AREA; investigate the difficult-sample subgroup before considering targeted preprocessing             |
 
 ### 20.1 Important Principle
 
@@ -1656,6 +1883,7 @@ SHIE is the active development focus within SUTRAYA. The core line-recognition p
 - Visual preprocessing comparison and quantitative CLAHE evaluation.
 - Corrected inference-length handling and reproducible CLAHE evaluation.
 - Sample-level CLAHE impact analysis across all 976 validation samples.
+- Validation difficulty and preprocessing impact analysis across 976 validation samples.
 
 ### 21.2 Current Development State
 
@@ -1665,12 +1893,9 @@ SHIE is the active development focus within SUTRAYA. The core line-recognition p
 - **Current preprocessing baseline:** INTER_AREA.
 - **Inference implementation:** Length-aware BiLSTM inference.
 - **Validation baseline:** 7.7934% CER and 26.9213% WER.
-- **Latest completed experiment:** Corrected INTER_AREA vs CLAHE validation comparison.
-- **Latest experimental finding:** Inference-time CLAHE degraded recognition performance.
-- **Next research priority:** Investigate character-level recognition errors and controlled model improvements.
-- **Latest completed experiment:** Sample-level CLAHE impact analysis.
+- **Latest completed experiment:** Validation difficulty and preprocessing impact analysis.
 - **Current preprocessing decision:** Retain INTER_AREA for the existing checkpoint.
-- **Next research priority:** Investigate the relationship between handwriting characteristics, sample difficulty and recognition errors.
+- **Next research priority:** Investigate individual high-difficulty samples and their visual characteristics.
 
 ### 21.3 Current Performance Reference
 
@@ -1769,30 +1994,15 @@ After rerunning the experiment:
 
 The corrected CLAHE experiment is documented in Section 19.11.
 
-### 22.2 Sample-Level CLAHE Analysis
+### 22.2 Validation Difficulty and CLAHE Impact Analysis — Completed
 
-**Status: Completed**
+Analysed all 976 validation samples using reference-length quartiles and baseline CER difficulty groups.
 
-The sample-level CLAHE analysis was completed using all 976 IAM validation samples.
+The analysis found that CLAHE worsened mean CER across all four reference-length groups and four of five baseline-difficulty groups. The High group showed a small improvement, but its 53 samples are insufficient to justify changing preprocessing.
 
-The results showed:
+**Decision:** Retain INTER_AREA.
 
-- 164 samples improved in CER.
-- 386 samples degraded in CER.
-- 426 samples had unchanged CER.
-- 673 predictions changed.
-- Mean sample CER increased from 7.9410% to 9.3940%.
-- Mean sample WER increased from 27.4812% to 30.8022%.
-
-Character-level analysis identified several confusion pairs that increased or decreased under CLAHE.
-
-The experiment confirmed that an improvement in selected individual samples does not necessarily translate into better overall recognition performance.
-
-**Next investigation:**
-
-Study whether the effect of CLAHE is related to reference transcription length and the baseline difficulty of each sample.
-
-The objective is to determine whether particular sample groups respond differently to preprocessing changes without making unsupported assumptions about handwriting characteristics.
+**Next investigation:** Examine the individual high-difficulty samples and inspect their original IAM images to identify possible visual patterns associated with recognition errors.
 
 ### 22.3 Character Confusion Investigation
 
