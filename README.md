@@ -1695,7 +1695,7 @@ The grouped analysis supports retaining INTER_AREA for the existing SHIE checkpo
 
 **Script:** `src/shie/analyze_validation_difficulty.py`
 
-## 19.14 Experiment 21 — Original Image Characteristics and Recognition Difficulty Analysis
+### 19.14 Experiment 21 — Original Image Characteristics and Recognition Difficulty Analysis
 
 **Date:** 2026-12-09
 **Dataset:** IAM Validation Split
@@ -1704,13 +1704,13 @@ The grouped analysis supports retaining INTER_AREA for the existing SHIE checkpo
 **Training:** Not performed
 **Test Split Accessed:** No
 
-### Objective
+#### Objective
 
 Investigate whether measurable characteristics of original IAM handwritten line images are associated with SHIE baseline recognition difficulty.
 
 The analysis uses the original grayscale images before SHIE resizing or any additional preprocessing.
 
-### Image Characteristics
+#### Image Characteristics
 
 The following features were extracted:
 
@@ -1724,7 +1724,7 @@ The following features were extracted:
 8. Dark pixel ratio at threshold 200.
 9. Approximate Otsu foreground/ink ratio.
 
-### Methodology
+#### Methodology
 
 - Loaded existing validation annotations and baseline prediction results.
 - Matched records using `sample_id`.
@@ -1735,14 +1735,14 @@ The following features were extracted:
 - Generated feature-wise rank quartile comparisons.
 - No model loading, inference, training, or test-set access.
 
-### Validation Integrity
+#### Validation Integrity
 
 - Validation samples: 976
 - Matched prediction records: 976
 - Image dimension metadata mismatches: 0
 - Test split accessed: No
 
-### Baseline Metrics
+#### Baseline Metrics
 
 | Metric            |   Result |
 | ----------------- | -------: |
@@ -1751,7 +1751,7 @@ The following features were extracted:
 | Mean sample WER   | 27.4812% |
 | Median sample WER | 25.0000% |
 
-### Strongest Spearman Correlations
+#### Strongest Spearman Correlations
 
 | Feature                      | Target | Correlation |
 | ---------------------------- | ------ | ----------: |
@@ -1765,7 +1765,7 @@ The following features were extracted:
 | Intensity range              | WER    |   -0.128241 |
 | Grayscale standard deviation | CER    |   -0.124674 |
 
-### Observations
+#### Observations
 
 1. Original image width showed the strongest observed negative association with baseline CER (Spearman ρ = -0.223756).
 2. Aspect ratio showed an identical correlation with CER.
@@ -1774,21 +1774,21 @@ The following features were extracted:
 5. Image width may be confounded by reference transcription length.
 6. Identical width and aspect-ratio correlations require further investigation of original image-height distribution.
 
-### Research Limitations
+#### Research Limitations
 
 - Image-level ink ratios are approximate measurements, not actual handwriting stroke segmentation.
 - Correlation does not establish causation.
 - Reference transcription length may influence the observed relationships.
 - The analysis does not establish that wider images or darker handwriting improve recognition.
 
-### Output Files
+#### Output Files
 
 - `experiments/shie/image_characteristics/image_characteristics_analysis.csv`
 - `experiments/shie/image_characteristics/feature_correlations.csv`
 - `experiments/shie/image_characteristics/feature_quartile_analysis.csv`
 - `experiments/shie/image_characteristics/summary.json`
 
-### Conclusion
+#### Conclusion
 
 Experiment 21 established a descriptive relationship between original IAM image characteristics and baseline recognition difficulty.
 
@@ -1796,7 +1796,7 @@ Original image width was the strongest observed feature associated with CER. How
 
 The existing SHIE model and INTER_AREA preprocessing configuration remain unchanged.
 
-### 19.14.1 Original Image Height and Quartile Analysis
+#### 19.14.1 Original Image Height and Quartile Analysis
 
 Additional diagnostic analysis was performed on the original dimensions and feature quartiles of the 976 IAM validation images.
 
@@ -1838,6 +1838,199 @@ These results do not justify changing the existing preprocessing pipeline.
 
 The width-related association requires further investigation with reference transcription length controlled. Experiment 22 will use partial Spearman correlation to examine whether image characteristics retain an association with recognition difficulty beyond reference length.
 
+### 19.15 Experiment 22 — Reference-Length-Controlled Image Difficulty Analysis
+
+**Status:** Completed
+**Date:** 2026-12-10
+
+#### Objective
+
+Investigate whether the associations between original image characteristics and SHIE recognition errors persist after controlling for reference transcription length.
+
+Experiment 21 identified negative associations between original image width and recognition error rates. However, image width may also be associated with the amount of text present in an image.
+
+This experiment investigated whether reference length accounts for the observed associations.
+
+#### Implementation
+
+Script:
+
+`src/shie/analyze_reference_length_control.py`
+
+Input:
+
+`experiments/shie/image_characteristics/image_characteristics_analysis.csv`
+
+The experiment reused existing validation predictions and original image characteristics without loading the SHIE model or performing additional inference.
+
+#### Statistical Method
+
+Partial Spearman correlation was calculated by:
+
+1. Converting the feature, recognition error and control variable into average ranks.
+2. Regressing the ranked feature and ranked recognition error separately against the ranked control variable.
+3. Calculating Pearson correlation between the resulting residuals.
+
+Reference character count was used as the CER control variable.
+
+Reference word count was used as the WER control variable.
+
+Statistical significance was estimated using the conventional partial-correlation t approximation with n − 3 degrees of freedom.
+
+Benjamini–Hochberg FDR correction was applied separately to the seven CER tests and seven WER tests.
+
+Original height was excluded because all 976 exported validation images had a height of 128 pixels.
+
+Aspect ratio was excluded because it was mathematically redundant with original width under constant image height.
+
+#### Error Rate Validation Correction
+
+The initial execution incorrectly restricted CER and WER to the interval [0, 1].
+
+This restriction was corrected because insertion errors can cause the total edit distance to exceed the reference length.
+
+The corrected implementation accepts finite, non-negative CER and WER values without imposing an upper bound of 1.
+
+Additional diagnostics identified:
+
+| Measurement                 |    Result |
+| --------------------------- | --------: |
+| Maximum sample CER          |  64.2857% |
+| Maximum sample WER          | 120.0000% |
+| Samples with CER above 100% |         0 |
+| Samples with WER above 100% |         1 |
+
+The sample with WER above 100% was `validation_000855`.
+
+Reference:
+
+`the roundabout , which was`
+
+Prediction:
+
+`the round - abent , waich mas o`
+
+Reference word count: 5
+
+Word edit distance: 6
+
+WER: 120%
+
+CER: 34.6154%
+
+The sample was retained without clipping or modifying its error rates.
+
+#### Data Integrity
+
+| Check                       | Result   |
+| --------------------------- | -------- |
+| Validation samples analysed | 976      |
+| Duplicate sample IDs        | 0        |
+| Missing required values     | 0        |
+| Reference character counts  | Verified |
+| Reference word counts       | Verified |
+| Validation-only sample IDs  | Verified |
+
+#### Image Width and Reference Length
+
+| Relationship                                | Spearman correlation |
+| ------------------------------------------- | -------------------: |
+| Original width vs reference character count |            +0.264972 |
+| Original width vs reference word count      |            +0.200373 |
+
+Original image width exhibited weak positive associations with both reference-length measurements.
+
+#### CER Correlation Results
+
+Control variable: reference character count.
+
+| Image feature                | Raw Spearman rho | Partial Spearman rho |
+| ---------------------------- | ---------------: | -------------------: |
+| Original width               |        -0.223756 |            -0.246431 |
+| Mean brightness              |        +0.111969 |            +0.108350 |
+| Grayscale standard deviation |        -0.124674 |            -0.120882 |
+| Intensity range P95-P5       |        -0.176513 |            -0.174947 |
+| Dark pixel ratio (128)       |        -0.142532 |            -0.137847 |
+| Dark pixel ratio (200)       |        -0.169643 |            -0.165237 |
+| Otsu ink ratio               |        -0.172201 |            -0.167592 |
+
+#### WER Correlation Results
+
+Control variable: reference word count.
+
+| Image feature                | Raw Spearman rho | Partial Spearman rho |
+| ---------------------------- | ---------------: | -------------------: |
+| Original width               |        -0.160974 |            -0.156123 |
+| Mean brightness              |        +0.067771 |            +0.076562 |
+| Grayscale standard deviation |        -0.080550 |            -0.086788 |
+| Intensity range P95-P5       |        -0.128241 |            -0.132510 |
+| Dark pixel ratio (128)       |        -0.096383 |            -0.104436 |
+| Dark pixel ratio (200)       |        -0.115751 |            -0.124867 |
+| Otsu ink ratio               |        -0.120529 |            -0.129456 |
+
+#### Statistical Significance
+
+All seven partial correlations for CER and all seven partial correlations for WER had FDR-adjusted p-values below 0.05 under the implemented statistical method.
+
+The strongest partial CER associations were:
+
+| Feature                | Partial rho | Adjusted p-value |
+| ---------------------- | ----------: | ---------------: |
+| Original width         |   -0.246431 |       4.1450e-14 |
+| Intensity range P95-P5 |   -0.174947 |       1.3433e-07 |
+| Otsu ink ratio         |   -0.167592 |       3.2959e-07 |
+
+#### Findings
+
+- Original image width remained the strongest measured image-feature association with both CER and WER after reference-length control.
+- The negative width-CER association became slightly stronger after controlling for reference character count.
+- The negative width-WER association became slightly weaker after controlling for reference word count.
+- Reference length alone did not account for the observed width associations under the implemented partial-correlation method.
+- Associations involving intensity range and ink-density proxies also persisted after reference-length control.
+- All observed associations were relatively weak and do not establish causal relationships.
+
+#### Limitations
+
+- Partial Spearman correlation does not eliminate every possible confounding variable.
+- Writer-level dependence was not explicitly accounted for.
+- Several image characteristics may contain overlapping information.
+- Statistical significance does not establish practical recognition improvement.
+- Repeated exploration of the same validation split limits independent confirmation of the findings.
+- Image width does not directly measure character size or usable visual detail.
+- Reference transcription length is unavailable during ordinary production inference.
+
+#### Engineering Decision
+
+Retain the existing INTER_AREA preprocessing pipeline, SHIE architecture and trained checkpoint.
+
+No architecture or preprocessing changes are justified solely by these observational correlations.
+
+Investigate approximate character spatial resolution and sequence representation density before conducting controlled image-resolution interventions.
+
+#### Experiment Integrity
+
+- Validation split only.
+- Test split not accessed.
+- Model not loaded.
+- Inference not performed.
+- Training not performed.
+- Image preprocessing not performed.
+- Existing checkpoints unchanged.
+
+#### Output Artifacts
+
+`experiments/shie/reference_length_control/`
+
+- `feature_length_correlations.csv`
+- `partial_correlation_results.csv`
+- `summary.json`
+
+#### Conclusion
+
+The experiment established that the observed negative associations between original image width and recognition errors persisted after controlling for corresponding reference lengths.
+
+The findings motivate further investigation into horizontal character spatial resolution and sequence representation density, followed by controlled recognition experiments.
+
 ## 20. Experimental Findings and Technical Decisions
 
 ---
@@ -1853,13 +2046,19 @@ This section records the major findings from the development process.
 | 5   | Best recorded checkpoint was epoch 13                                                                                                                          | Use it for current analysis                                                                                        |
 | 6   | Several character pairs are frequently confused                                                                                                                | Prioritize character-level error analysis                                                                          |
 | 7   | Forced alignment succeeded on all validation samples                                                                                                           | Use approximate spans for visual analysis                                                                          |
-| 8   | Visual `CLAHE` comparison did not prove accuracy improvement                                                                                                 | Conduct quantitative evaluation                                                                                    |
+| 8   | Visual `CLAHE` comparison did not prove accuracy improvement                                                                                                 | Conduct quantitative evaluation<br />                                                                              |
 | 9   | Quantitative `CLAHE` inference increased `CER` and `WER`                                                                                                 | Retain `INTER_AREA` baseline                                                                                     |
 | 10  | Baseline discrepancy was traced to missing BiLSTM input lengths during inference                                                                               | Use length-aware inference consistently                                                                            |
 | 11  | Corrected INTER_AREA evaluation reproduced the original validation profile                                                                                     | Accept 7.7934% CER and 26.9213% WER as the reproducible validation reference                                       |
 | 12  | Inference-time CLAHE increased both CER and WER                                                                                                                | Retain INTER_AREA preprocessing for the current checkpoint                                                         |
 | 13  | Sample-level analysis found 386 CER-degraded samples compared with 164 improved samples under CLAHE                                                            | Retain INTER_AREA and investigate targeted handwriting conditions before considering further preprocessing changes |
 | 14  | CLAHE worsened mean CER across all four reference-length quartiles and four of five baseline-difficulty groups; the High group showed only a small improvement | Retain INTER_AREA; investigate the difficult-sample subgroup before considering targeted preprocessing             |
+| 15  | Original image width remained negatively associated                                                                                                            |                                                                                                                    |
+
+with recognition errors after controlling for reference
+length. Partial Spearman correlations were -0.246431
+for CER and -0.156123 for WER. These exploratory
+associations do not establish causation. | |
 
 ### 20.1 Important Principle
 
@@ -1884,6 +2083,10 @@ SHIE is the active development focus within SUTRAYA. The core line-recognition p
 - Corrected inference-length handling and reproducible CLAHE evaluation.
 - Sample-level CLAHE impact analysis across all 976 validation samples.
 - Validation difficulty and preprocessing impact analysis across 976 validation samples.
+- Reference-length-controlled image difficulty analysis.
+- Partial Spearman correlation analysis.
+- Benjamini-Hochberg FDR correction.
+- CER/WER validation correction for error rates above 100%.
 
 ### 21.2 Current Development State
 
@@ -1893,9 +2096,9 @@ SHIE is the active development focus within SUTRAYA. The core line-recognition p
 - **Current preprocessing baseline:** INTER_AREA.
 - **Inference implementation:** Length-aware BiLSTM inference.
 - **Validation baseline:** 7.7934% CER and 26.9213% WER.
-- **Latest completed experiment:** Validation difficulty and preprocessing impact analysis.
+- **Latest completed experiment:** Reference-Length-Controlled Image Difficulty Analysis.
 - **Current preprocessing decision:** Retain INTER_AREA for the existing checkpoint.
-- **Next research priority:** Investigate individual high-difficulty samples and their visual characteristics.
+- **Next research priority:** Character Spatial Resolution Analysis.
 
 ### 21.3 Current Performance Reference
 
